@@ -20,7 +20,6 @@ For run r:
 - N_K^trk: K⁻ with a selected BLC beam track. Use it when the yield is counted
   only from events with this beam-track selection. In that case do **not**
   correct the yield again for the BLC tracking efficiency (double counting).
-- Target hit fraction (f_tgt) is a separate factor, to be added later.
 
 ## Definitions (offline, from K-beam-trigger events)
 
