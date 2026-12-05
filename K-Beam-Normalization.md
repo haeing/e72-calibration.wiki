@@ -12,8 +12,8 @@ For run r:
 | S_K | K-Beam scaler (= TRIG-D before prescale) | `scaler_%05d.txt`, `K-Beam` |
 | ε_DAQ | DAQ live fraction | `scaler_%05d.txt`, `DAQ-Eff` |
 | S_K·ε_DAQ | live K-beam triggers | `kbeam_statistics.txt` (K-Beam × DAQ-Eff) |
-| f_K | true-K fraction of K-beam triggers | `kbeam_norm_factors.C` |
-| ε_BLC | BLC beam-track selection efficiency for a true K | `kbeam_norm_factors.C` |
+| f_K | true-K fraction of K-beam triggers | [`kbeam/kbeam-norm-factors.cc`](https://github.com/haeing/e72-calibration/blob/main/kbeam/kbeam-norm-factors.cc) |
+| ε_BLC | BLC beam-track selection efficiency for a true K | [`kbeam/kbeam-norm-factors.cc`](https://github.com/haeing/e72-calibration/blob/main/kbeam/kbeam-norm-factors.cc) |
 
 - N_K: K⁻ that passed BHT and BH2 during live time. Use it when the yield
   efficiency already contains the BLC beam-track efficiency.
