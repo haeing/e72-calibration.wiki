@@ -34,10 +34,21 @@ For run r:
 
   Not `beam_flag` (raw TDC, any channel) and not `btof0` (keeps only the
   |btof|-smallest combination, so an accidental pion hit next to a kaon wins).
-- BLC beam-track selection (ε_BLC): exactly 1 BLC track (BLC1 and BLC2 joined
-  through D5), the track (RK through the SHS field) hits a good BH2 segment,
-  exactly 1 good BH2 hit. If the physics analysis uses a different beam
-  selection, recompute ε_BLC with that selection.
+- BLC beam-track selection (ε_BLC): at least one BLC track (BLC1 and BLC2
+  joined through D5) whose position at BH2 (RK through the SHS field) is within
+  |dx| < 12 mm of the center of a BH2 segment that made a K-timed combination,
+  and |y| < 50 mm. No requirement on the number of BLC tracks or BH2 hits, so
+  ε_BLC depends less on the beam rate. If the physics analysis uses a different
+  beam selection, recompute ε_BLC with that selection.
+
+  The window 12 mm: BH2 segments are 14 mm wide, so dx is flat within ±7 mm
+  plus the track resolution; ±8 mm keeps 95.0%, ±12 mm 97.3% of the true-K
+  single tracks.
+
+  An earlier, tighter selection (exactly 1 BLC track, matched within ±8 mm to
+  the nearest good BH2 hit, exactly 1 good BH2 hit) gave ε_BLC = 0.88. It lost
+  4.9% in the ±8 mm window, 1.9% to a second good BH2 hit and 1.5% to a second
+  BLC track; the last two grow with the beam rate.
 
 ## Values
 
@@ -45,17 +56,21 @@ For run r:
 |---|---|---|
 | K-beam triggers in data | 208 415 | 11 997 |
 | f_K | 0.8913 ± 0.0007 | 0.8892 ± 0.0029 |
-| ε_BLC | 0.8805 ± 0.0008 | 0.8778 ± 0.0032 |
-| f_K · ε_BLC | 0.7848 ± 0.0009 | 0.7805 ± 0.0038 |
-| K purity of tracked sample | 0.9624 ± 0.0005 | 0.9595 ± 0.0020 |
+| ε_BLC | 0.9346 ± 0.0006 | 0.9313 ± 0.0024 |
+| f_K · ε_BLC | 0.8331 ± 0.0008 | 0.8281 ± 0.0034 |
+| ε_BLC, tight selection (comparison) | 0.8805 ± 0.0008 | 0.8778 ± 0.0032 |
 
-Errors are binomial (statistical).
+Errors are binomial (statistical). The remaining loss of ε_BLC is mostly no BLC
+track at all (3.6%: no BcIn track 2.4%, no BcOut track 1.2%).
 
 ## Systematics
 
 - K window 3σ → 6σ: f_K changes by −0.004 / +0.002, ε_BLC by +0.001 / −0.001.
-- Events with both a K-timed and a pion-timed combination (1.4% of the tracked
-  sample) are counted as K. Checked with BLC1: the BHT segment predicted from the
+- BH2 dx window 8 / 20 mm instead of 12 mm: ε_BLC changes by −0.022 / +0.010.
+  This is a choice of selection, not an error, as long as the physics analysis
+  uses the same window.
+- Events with both a K-timed and a pion-timed combination (1.4% of the
+  single-track sample) are counted as K. Checked with BLC1: the BHT segment predicted from the
   BcIn track (seg = 43.19 + 0.0945·xin − 492.1·uin − 152.3·δ, σ ≈ 2 segments;
   D4 lies between BHT and BLC1, so δ is needed) matches only the pion hit in 2.1%
   of them → ≤ 0.0003 on f_K.
