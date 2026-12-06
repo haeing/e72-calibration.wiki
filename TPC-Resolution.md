@@ -20,28 +20,38 @@ The analyzer (`TPCLocalTrackHelix::CalcResolution`, `TPCLocalTrack`) uses
 \sigma_y^2 = p_6^2 + \frac{p_7^2\, L}{p_8\, e^{-p_1 L}}
 ```
 
+In physical symbols the same functions read
+
+```math
+\sigma_\mathrm{row}^2 = \sigma_{0}^2 + \frac{D_T^2\, L}{N_\mathrm{eff}\, e^{-A L}} + \frac{h^2 \tan^2\alpha}{12\, N_\mathrm{eff}'}
+```
+
+```math
+\sigma_y^2 = \sigma_{y0}^2 + \frac{D_L^2\, L}{N_\mathrm{eff}^{y}\, e^{-A L}}
+```
+
 - $L = y + 300$ mm: drift length.
 - α: angle between the track and the pad, in the x-z plane. α = 0
   means the track crosses the pad radially (perpendicular to the pad row).
 - $\sigma_\mathrm{row}$: resolution along the pad row. $\sigma_y$: resolution in y (drift
   direction).
 
-| parameter | term | meaning | in this fit |
-|---|---|---|---|
-| $p_0$ | constant | intrinsic row resolution (electronics, pad response, cluster centre) at $L = 0$, $\alpha = 0$ | fitted ($\sigma_\mathrm{row}$ vs drift, \|tan α\| < 0.1) |
-| $p_1$ | $e^{-p_1 L}$ | electron attachment along the drift | fixed 0 |
-| $p_2$ | $\sqrt{L}$ term | transverse diffusion coefficient $D_T$ | fitted |
-| $p_3$ | denominator of the diffusion term | effective number of signal electrons | fixed 100 |
-| $p_4$ | tan α term | pad length $h$ (track spread $h \tan\alpha/\sqrt{12}$ along the row) | fixed 9 mm (inner) / 12.5 mm (outer) |
-| $p_5$ | denominator of the angular term | effective number of electron clusters | fitted ($\sigma_\mathrm{row}$ vs tan α, drift < 300 mm) |
-| $p_6$ | constant | intrinsic y resolution | fitted ($\sigma_y$ vs drift) |
-| $p_7$ | $\sqrt{L}$ term | longitudinal diffusion coefficient $D_L$ | fitted |
-| $p_8$ | denominator of the y diffusion term | effective number of electrons | fixed 100 |
+| parameter | symbol | term | meaning | in this fit |
+|---|---|---|---|---|
+| $p_0$ | $\sigma_0$ | constant | intrinsic row resolution (electronics, pad response, cluster centre) at $L = 0$, $\alpha = 0$ | fitted ($\sigma_\mathrm{row}$ vs drift, \|tan α\| < 0.1) |
+| $p_1$ | $A$ | $e^{-A L}$ | electron attachment coefficient along the drift | fixed 0 |
+| $p_2$ | $D_T$ | $\sqrt{L}$ term | transverse diffusion coefficient | fitted |
+| $p_3$ | $N_\mathrm{eff}$ | denominator of the diffusion term | effective number of signal electrons | fixed 100 |
+| $p_4$ | $h$ | tan α term | pad length (track spread $h \tan\alpha/\sqrt{12}$ along the row) | fixed 9 mm (inner) / 12.5 mm (outer) |
+| $p_5$ | $N_\mathrm{eff}'$ | denominator of the angular term | effective number of primary electron clusters along the pad | fitted ($\sigma_\mathrm{row}$ vs tan α, drift < 300 mm) |
+| $p_6$ | $\sigma_{y0}$ | constant | intrinsic y resolution (time sampling, clock) | fitted ($\sigma_y$ vs drift) |
+| $p_7$ | $D_L$ | $\sqrt{L}$ term | longitudinal diffusion coefficient | fitted |
+| $p_8$ | $N_\mathrm{eff}^{y}$ | denominator of the y diffusion term | effective number of signal electrons (y) | fixed 100 |
 
-- Only $p_2^2/p_3$ is determined. With $p_3 = 100$ fixed, $p_2 = D_T/\sqrt{N_\mathrm{eff}}$
-  in these units. Example: $p_2 = 0.43$ gives a diffusion part of
+- Only $p_2^2/p_3 = D_T^2/N_\mathrm{eff}$ is determined. With $p_3 = 100$ fixed, $p_2 = D_T\sqrt{100/N_\mathrm{eff}}$
+  (an effective $D_T$). The same holds for $p_7^2/p_8 = D_L^2/N_\mathrm{eff}^{y}$. Example: $p_2 = 0.43$ gives a diffusion part of
   $\sqrt{0.43^2 \times 300/100} = 0.74$ mm at $L = 300$ mm.
-- Only $p_4^2/p_5$ is determined. With $p_4$ = pad length, **a smaller $p_5$ means a
+- Only $p_4^2/p_5 = h^2/N_\mathrm{eff}'$ is determined. With $p_4 = h$ fixed, **a smaller $p_5$ means a
   stronger angular dependence**. Example: outer $p_5 = 1.74$ gives
   $12.5/\sqrt{12 \times 1.74} = 2.7$ mm at $\tan\alpha = 1$.
 - Inner = layers 0-9, outer = layers 10-31.
