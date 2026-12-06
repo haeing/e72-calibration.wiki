@@ -12,33 +12,38 @@ Two samples:
 
 The analyzer (`TPCLocalTrackHelix::CalcResolution`, `TPCLocalTrack`) uses
 
-    sigma_row^2 = p0^2 + p2^2 L / (p3 exp(-p1 L)) + (p4 tan(alpha))^2 / (12 p5)
-    sigma_y^2   = p6^2 + p7^2 L / (p8 exp(-p1 L))
+```math
+\sigma_\mathrm{row}^2 = p_0^2 + \frac{p_2^2\, L}{p_3\, e^{-p_1 L}} + \frac{(p_4 \tan\alpha)^2}{12\, p_5}
+```
 
-- L = y + 300 mm: drift length.
-- alpha: angle between the track and the pad, in the x-z plane. alpha = 0
+```math
+\sigma_y^2 = p_6^2 + \frac{p_7^2\, L}{p_8\, e^{-p_1 L}}
+```
+
+- $L = y + 300$ mm: drift length.
+- α: angle between the track and the pad, in the x-z plane. α = 0
   means the track crosses the pad radially (perpendicular to the pad row).
-- sigma_row: resolution along the pad row. sigma_y: resolution in y (drift
+- $\sigma_\mathrm{row}$: resolution along the pad row. $\sigma_y$: resolution in y (drift
   direction).
 
 | parameter | term | meaning | in this fit |
 |---|---|---|---|
-| p0 | constant | intrinsic row resolution (electronics, pad response, cluster centre) at L = 0, alpha = 0 | fitted (sigma_row vs drift, \|tan alpha\| < 0.1) |
-| p1 | exp(-p1 L) | electron attachment along the drift | fixed 0 |
-| p2 | sqrt(L) term | transverse diffusion coefficient D_T | fitted |
-| p3 | denominator of the diffusion term | effective number of signal electrons | fixed 100 |
-| p4 | tan(alpha) term | pad length h (track spread h tan(alpha) / sqrt(12) along the row) | fixed 9 mm (inner) / 12.5 mm (outer) |
-| p5 | denominator of the angular term | effective number of electron clusters | fitted (sigma_row vs tan alpha, drift < 300 mm) |
-| p6 | constant | intrinsic y resolution | fitted (sigma_y vs drift) |
-| p7 | sqrt(L) term | longitudinal diffusion coefficient D_L | fitted |
-| p8 | denominator of the y diffusion term | effective number of electrons | fixed 100 |
+| $p_0$ | constant | intrinsic row resolution (electronics, pad response, cluster centre) at $L = 0$, $\alpha = 0$ | fitted ($\sigma_\mathrm{row}$ vs drift, \|tan α\| < 0.1) |
+| $p_1$ | $e^{-p_1 L}$ | electron attachment along the drift | fixed 0 |
+| $p_2$ | $\sqrt{L}$ term | transverse diffusion coefficient $D_T$ | fitted |
+| $p_3$ | denominator of the diffusion term | effective number of signal electrons | fixed 100 |
+| $p_4$ | tan α term | pad length $h$ (track spread $h \tan\alpha/\sqrt{12}$ along the row) | fixed 9 mm (inner) / 12.5 mm (outer) |
+| $p_5$ | denominator of the angular term | effective number of electron clusters | fitted ($\sigma_\mathrm{row}$ vs tan α, drift < 300 mm) |
+| $p_6$ | constant | intrinsic y resolution | fitted ($\sigma_y$ vs drift) |
+| $p_7$ | $\sqrt{L}$ term | longitudinal diffusion coefficient $D_L$ | fitted |
+| $p_8$ | denominator of the y diffusion term | effective number of electrons | fixed 100 |
 
-- Only p2^2/p3 is determined. With p3 = 100 fixed, p2 = D_T / sqrt(N_eff)
-  in these units. Example: p2 = 0.43 gives a diffusion part of
-  sqrt(0.43^2 x 300/100) = 0.74 mm at L = 300 mm.
-- Only p4^2/p5 is determined. With p4 = pad length, **a smaller p5 means a
-  stronger angular dependence**. Example: outer p5 = 1.74 gives
-  12.5 / sqrt(12 x 1.74) = 2.7 mm at tan(alpha) = 1.
+- Only $p_2^2/p_3$ is determined. With $p_3 = 100$ fixed, $p_2 = D_T/\sqrt{N_\mathrm{eff}}$
+  in these units. Example: $p_2 = 0.43$ gives a diffusion part of
+  $\sqrt{0.43^2 \times 300/100} = 0.74$ mm at $L = 300$ mm.
+- Only $p_4^2/p_5$ is determined. With $p_4$ = pad length, **a smaller $p_5$ means a
+  stronger angular dependence**. Example: outer $p_5 = 1.74$ gives
+  $12.5/\sqrt{12 \times 1.74} = 2.7$ mm at $\tan\alpha = 1$.
 - Inner = layers 0-9, outer = layers 10-31.
 
 ## Method
@@ -49,26 +54,26 @@ Per hit, two residuals along the pad row and in y:
 - exclusive: the track refitted without this hit.
 
 The inclusive residual is narrower than the true resolution, the exclusive one
-wider. The resolution is taken as **sigma = sqrt(sigma_in x sigma_ex)**.
+wider. The resolution is taken as $\sigma = \sqrt{\sigma_\mathrm{in}\,\sigma_\mathrm{ex}}$.
 
-In each bin, sigma_in and sigma_ex are core Gaussian widths:
+In each bin, $\sigma_\mathrm{in}$ and $\sigma_\mathrm{ex}$ are core Gaussian widths:
 
-- iterative Gaussian fit in mean +- 2 sigma, 4 iterations;
+- iterative Gaussian fit in mean ± 2σ, 4 iterations;
 - at least 200 entries per bin.
 
 Model fits, in this order:
 
-1. sigma_row vs drift (|tan alpha| < 0.1) gives p0 and p2.
-2. sigma_row vs tan alpha (drift < 300 mm), with p0 and p2 fixed, gives p5.
-   Evaluated at L = 150 mm.
-3. sigma_y vs drift gives p6 and p7.
+1. $\sigma_\mathrm{row}$ vs drift (|tan α| < 0.1) gives $p_0$ and $p_2$.
+2. $\sigma_\mathrm{row}$ vs tan α (drift < 300 mm), with $p_0$ and $p_2$ fixed, gives $p_5$.
+   Evaluated at $L = 150$ mm.
+3. $\sigma_y$ vs drift gives $p_6$ and $p_7$.
 
 Binning:
 
-- |tan alpha| 0-2, 20 bins (B = 1). Signed tan alpha -2..2, 40 bins (B = 0).
+- |tan α| 0-2, 20 bins (B = 1). Signed tan α -2..2, 40 bins (B = 0).
 - Drift 0-600 mm, 12 bins.
 - Cluster size 1-6.
-- |p| (B = 1) or |tan lambda| (dip angle, B = 0).
+- |p| (B = 1) or |tan λ| (dip angle, B = 0).
 
 ### B = 1 (helix): DstTPCHelixCalibration
 
@@ -77,16 +82,16 @@ Binning:
 - Track cuts: `is_fitted_ex == 1` (exclusive fit done: >= 10 hits, fitted,
   calculated), `is_beam != 1`, `nhtrack >= 15`, `|mom0| >= 0.2 GeV/c`.
   No cut on `chisqr` or `is_accidental`.
-- alpha: pad theta of the cluster centre row
+- α: pad theta of the cluster centre row
   (`tpc::GetTheta(layer, center_row)`) against the helix radius vector from
-  (cx, cy) to the hit, in the local frame (-x, z - Z_TARGET). Same definition
+  $(c_x, c_y)$ to the hit, in the local frame $(-x,\ z - z_\mathrm{target})$. Same definition
   as `CalcResolution`.
-- Row residual: residual vector projected on (cos theta, 0, -sin theta),
-  theta = hit angle.
+- Row residual: residual vector projected on $(\cos\theta, 0, -\sin\theta)$,
+  $\theta$ = hit angle.
 - The helix track finding and fit use the **current E42 TPCPRM resolution**:
   - hit weights from the E42 resolution;
   - pull window 6;
-  - veto of hits with hypot(pull_t, pull_y) > 3;
+  - veto of hits with $\sqrt{\mathrm{pull}_t^2 + \mathrm{pull}_y^2} > 3$;
   - x-z residual windows 5 mm (under the target) and 10 mm.
 
   The measured resolution is therefore biased towards the E42 values (see
@@ -99,7 +104,7 @@ Binning:
 
 - `DstTPCTracking` with `Exclusive 1` (`TPCLocalTrack`).
 - Branches: `residual_horizontal`, `residual_vertical`,
-  `exresidual_horizontal`, `exresidual_vertical`, `theta_diff` (= alpha).
+  `exresidual_horizontal`, `exresidual_vertical`, `theta_diff` (= α).
 - Conf `analyzer_e72_calib_2580_2596_r0.conf` with **`HSFLDHALL 0`**:
   - `hs_field::IsOn()` is then false;
   - the fit weights use the TPCPRM B = 0 lines.
@@ -111,9 +116,9 @@ Binning:
   - HTOF calib 2594: 1.01M events, 268k tracks, 5.01M hits.
   - Not included: 2581 2590 2592 2595 2596 (still on tape).
 - Track cut: `nhtrack >= 15`.
-- alpha = `TPCLocalTrack::GetAlpha`: pad theta against atan(u0).
-- Residual histograms +-15 mm.
-- The tan alpha fit uses only |tan alpha| < 1.0. Above that, the residuals
+- α = `TPCLocalTrack::GetAlpha`: pad θ against atan(u0).
+- Residual histograms ±15 mm.
+- The tan α fit uses only |tan α| < 1.0. Above that, the residuals
   become broad and flat; the straight-track residual window is 10 mm.
 
 ## Results
@@ -134,7 +139,7 @@ Binning:
     0  0  4  1.2653 0  0.4639 100  9.0  0.5080  1.0925 0.0275 100
     0  1  4  0.9557 0  0.4302 100 12.5  1.7394  0.9333 0.0000 100
 
-| | p0 | p2 | p5 | p6 | p7 |
+| | $p_0$ | $p_2$ | $p_5$ | $p_6$ | $p_7$ |
 |---|---|---|---|---|---|
 | E42 B = 0, inner / outer | 0.750 / 0.387 | 0.356 | 1.69 / 3.65 | 1 | 0 |
 | E42 B = 1, inner / outer | 0.750 / 0.387 | 0.095 | 1.69 / 3.65 | 1 | 0 |
@@ -147,21 +152,21 @@ Binning:
 | E72 B = 0 all, inner | 1.265 | 0.464 | 0.51 | 1.093 | 0.028 |
 | E72 B = 0 all, outer | 0.956 | 0.430 | 1.74 | 0.933 | 0 |
 
-B = 1 with 100k events instead of 1M: inner p5 13.4, p7 0.098; outer unchanged.
+B = 1 with 100k events instead of 1M: inner $p_5$ 13.4, $p_7$ 0.098; outer unchanged.
 
-B = 0 tan alpha fit range scan (all runs, p5 inner / outer):
+B = 0 tan α fit range scan (all runs, $p_5$ inner / outer):
 
 | fit range | < 0.5 | < 0.8 | < 1.0 (used) | < 1.2 | no limit |
 |---|---|---|---|---|---|
-| p5 | 0.42 / 1.54 | 0.49 / 1.75 | 0.51 / 1.74 | 0.53 / 1.71 | 0.58 / 1.66 |
+| $p_5$ | 0.42 / 1.54 | 0.49 / 1.75 | 0.51 / 1.74 | 0.53 / 1.71 | 0.58 / 1.66 |
 
 ### B = 1 (run 2451, helix)
 
 Points in all figures:
 
-- blue: inclusive sigma;
-- green: exclusive sigma;
-- black: sqrt(sigma_in x sigma_ex);
+- blue: inclusive σ;
+- green: exclusive σ;
+- black: $\sqrt{\sigma_\mathrm{in}\,\sigma_\mathrm{ex}}$;
 - red line: E72 fit;
 - grey dashed line: E42.
 
@@ -172,13 +177,13 @@ Points in all figures:
 | ![](images/tpc-resolution/b1-inner-y-drift.png) | ![](images/tpc-resolution/b1-outer-y-drift.png) |
 | ![](images/tpc-resolution/b1-inner-row-size.png) | ![](images/tpc-resolution/b1-outer-row-size.png) |
 
-- **Row resolution at alpha = 0** is 0.43-0.54 mm.
-- **Drift:** no diffusion trend in drift 100-420 mm (p2 ~ 0). There is a
+- **Row resolution at α = 0** is 0.43-0.54 mm.
+- **Drift:** no diffusion trend in drift 100-420 mm ($p_2$ ~ 0). There is a
   wavy structure with a minimum at 275-325 mm, and the resolution degrades
   above 420 mm (y > +120 mm).
-- **Angle:** much weaker angular dependence than E42. sigma_row saturates
-  above |tan alpha| ~ 1.2, at ~1.0 mm (inner) and ~1.5 mm (outer). The
-  tan^2 model overshoots there.
+- **Angle:** much weaker angular dependence than E42. $\sigma_\mathrm{row}$ saturates
+  above |tan α| ~ 1.2, at ~1.0 mm (inner) and ~1.5 mm (outer). The
+  tan² model overshoots there.
 - **y resolution:** 0.6-0.7 mm (E42 1 mm).
 - **Cluster size:** size 2 is best (row ~0.3 mm), size 1 gives 0.65-0.7 mm.
 - **Momentum:** best resolution at |p| 0.4-0.5 GeV/c.
@@ -199,28 +204,28 @@ exclusive green with magenta dashed fit). All bins are in the PDF.
 | ![](images/tpc-resolution/b0-inner-row-size.png) | ![](images/tpc-resolution/b0-outer-row-size.png) |
 | ![](images/tpc-resolution/b0-inner-y-dip.png) | ![](images/tpc-resolution/b0-outer-y-dip.png) |
 
-- **Row resolution at alpha = 0:** ~0.95 mm (outer), more than twice the
+- **Row resolution at α = 0:** ~0.95 mm (outer), more than twice the
   B = 1 value.
-- **Drift:** diffusion is clearly visible. sigma_row rises with drift
-  (p2 ~ 0.43-0.46, E42 0.356). The field suppresses this at B = 1.
-- **Angle:** strong angular dependence, stronger than E42 (p5 0.5 inner,
+- **Drift:** diffusion is clearly visible. $\sigma_\mathrm{row}$ rises with drift
+  ($p_2$ ~ 0.43-0.46, E42 0.356). The field suppresses this at B = 1.
+- **Angle:** strong angular dependence, stronger than E42 ($p_5$ 0.5 inner,
   1.7 outer).
-  - sigma_row vs signed tan alpha is nearly symmetric, with its minimum at
-    tan alpha ~ 0.
-  - At |tan alpha| > 0.7 the negative side is 10-15% larger.
-  - In the outer layers sigma_row rises faster than the tan^2 model above
-    |tan alpha| ~ 0.85.
+  - $\sigma_\mathrm{row}$ vs signed tan α is nearly symmetric, with its minimum at
+    tan α ~ 0.
+  - At |tan α| > 0.7 the negative side is 10-15% larger.
+  - In the outer layers $\sigma_\mathrm{row}$ rises faster than the tan² model above
+    |tan α| ~ 0.85.
 - **Cluster size:** size 3-4 is best (wider clusters from diffusion).
 - **y resolution:**
-  - nearly flat in tan alpha (1.0-1.3 mm);
-  - strongly dependent on the dip angle (0.7 -> 1.7 mm with |tan lambda|).
-  - sigma_y vs drift is minimal at the beam height (y = 0, beam tracks with
+  - nearly flat in tan α (1.0-1.3 mm);
+  - strongly dependent on the dip angle (0.7 -> 1.7 mm with |tan λ|).
+  - $\sigma_y$ vs drift is minimal at the beam height (y = 0, beam tracks with
     dip ~ 0), so the drift dependence is mixed with the dip angle.
-- **Inner p0 depends on the run type:** FTOF 0.76-0.86, HTOF calib 1.36.
-  Inner sigma_row is worst at drift ~300 mm (beam height), which points to
+- **Inner $p_0$ depends on the run type:** FTOF 0.76-0.86, HTOF calib 1.36.
+  Inner $\sigma_\mathrm{row}$ is worst at drift ~300 mm (beam height), which points to
   occupancy or beam tracks. The outer layers agree between the run types.
 
-Outer layers, large alpha: residuals per bin. Above |tan alpha| ~ 1.1 the
+Outer layers, large α: residuals per bin. Above |tan α| ~ 1.1 the
 distributions are broad and flat, so these bins are excluded from the fit.
 
 ![](images/tpc-resolution/b0-slices-outer-large-alpha.png)
@@ -236,41 +241,40 @@ Run 2447, KalmanFitterRefTrack 5-20 iterations. Hit errors:
 | | flat 1 mm | E42 | E72 (2451) |
 |---|---|---|---|
 | fit ok (all tracks) | 84.4% | 83.4% | 83.0% |
-| chi2/ndf mean | 1.89 | 2.17 | **3.48** |
-| Lambda mass, sigma [MeV] | 1115.41, 5.42 | 1115.17, 5.52 | 1115.18, 5.46 |
+| χ²/ndf mean | 1.89 | 2.17 | **3.48** |
+| Lambda mass, σ [MeV] | 1115.41, 5.42 | 1115.17, 5.52 | 1115.18, 5.46 |
 | Lambda pairs | 61976 | 58749 | 59480 |
 
 ![](images/tpc-resolution/genfit-chi2ndf-2447.png)
 
-The smaller E72 B = 1 errors make chi2/ndf worse (peak ~1.8, long tail), and
+The smaller E72 B = 1 errors make χ²/ndf worse (peak ~1.8, long tail), and
 the Lambda mass resolution does not improve. Possible reasons:
 
-1. The hit covariance is diagonal in x and z: (sigma_row |cos theta_pad|,
-   sigma_y, sigma_row |sin theta_pad|), as in the analyzer.
-   - The variance along the row becomes sigma_row^2 (cos^4 + sin^4), up to
-     a factor 2 too small at 45 deg.
-   - The radial error is ~0 near theta 0 or 90 deg (no pad-length term).
-2. The core +-2 sigma Gaussian width ignores the tails.
+1. The hit covariance is diagonal in x and z: $(\sigma_\mathrm{row}|\cos\theta_\mathrm{pad}|,\ \sigma_y,\ \sigma_\mathrm{row}|\sin\theta_\mathrm{pad}|)$, as in the analyzer.
+   - The variance along the row becomes $\sigma_\mathrm{row}^2(\cos^4\theta + \sin^4\theta)$, up to
+     a factor 2 too small at 45°.
+   - The radial error is ~0 near $\theta_\mathrm{pad}$ = 0° or 90° (no pad-length term).
+2. The core ±2 σ Gaussian width ignores the tails.
 3. The B = 1 values are biased by the E42-based track finding (below).
 
 ## Open issues
 
-- **B = 1 angular term (p5 = 8-16)** would mean 5-30 times more effective
+- **B = 1 angular term ($p_5$ = 8-16)** would mean 5-30 times more effective
   clusters than at B = 0. The pad length and the ionization statistics do not
   depend on the field, so this is likely an artefact of the helix track
   finding, which uses E42 weights and pull windows 3 and 6. Check with wider
   windows, or iterate: E72 parameters -> TPCPRM -> tracking.
-- **B = 0 inner p0** differs between FTOF and HTOF calibration runs; beam-like
+- **B = 0 inner $p_0$** differs between FTOF and HTOF calibration runs; beam-like
   tracks to be separated (|u0|, |v0| small).
-- **sigma_y vs drift at B = 0** should be done in dip-angle bins.
-- **Outer, |tan alpha| > 0.85:** the tan^2 model does not describe the steep
+- **$\sigma_y$ vs drift at B = 0** should be done in dip-angle bins.
+- **Outer, |tan α| > 0.85:** the tan² model does not describe the steep
   rise.
 - **B = 1 cuts:** add `chisqr < 10` and `is_accidental == 0`, as in the
   analyzer calibration histograms.
-- **B = 1 alpha range:** the sigma_row vs alpha figure uses only drift < 300 mm
+- **B = 1 α range:** the $\sigma_\mathrm{row}$ vs α figure uses only drift < 300 mm
   (y < 0).
-- **GenFit hit covariance:** use the rotated 2x2 form (sigma_row along the
-  row, pad length / sqrt(12) radially).
+- **GenFit hit covariance:** use the rotated 2×2 form ($\sigma_\mathrm{row}$ along the
+  row, pad length$/\sqrt{12}$ radially).
 - **Missing HS-off runs** (2581 2590 2592 2595 2596): the tape recall did not
   happen.
 
@@ -292,8 +296,8 @@ Macros (tpc-calib, not in this repository):
 Results (`tpc-calib/resolution/result/`, each `.pdf`, `.root`, `.txt`):
 
 - `resolution-2451`: B = 1;
-- `resolution-b0-{ftof,htof,all}-signed`: B = 0, signed tan alpha;
-- `resolution-b0-{ftof,htof,all}`: B = 0, |tan alpha|; superseded, since the
-  residual range of +-5 mm biased sigma > 2 mm.
+- `resolution-b0-{ftof,htof,all}-signed`: B = 0, signed tan α;
+- `resolution-b0-{ftof,htof,all}`: B = 0, |tan α|; superseded, since the
+  residual range of ±5 mm biased σ > 2 mm.
 
 GenFit: `tpc-calib/genfit/result/e72res-2447` and `vertex-2447-e72res`.
