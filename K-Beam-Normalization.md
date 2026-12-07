@@ -31,8 +31,7 @@ For run r:
     fitted in that run (σ ≈ 0.235 ns; peak −5.47 ns in 2448, −5.74 ns in 2454);
   - BH2 MeanTime in `T0_Time` (|t| < 5 ns).
 
-  Not `beam_flag` (raw TDC, any channel) and not `btof0` (keeps only the
-  |btof|-smallest combination, so an accidental pion hit next to a kaon wins).
+
 - BLC beam-track selection (ε_BLC): at least one BLC track (BLC1 and BLC2
   joined through D5) whose position at BH2 (RK through the SHS field) is within
   |dx| < 12 mm of the center of a BH2 segment that made a K-timed combination,
