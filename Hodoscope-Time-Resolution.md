@@ -28,21 +28,37 @@ Code: [`hodo-btof/`](https://github.com/haeing/e72-calibration/tree/main/hodo-bt
   - HDPRM `HodoParam_tpchit_test`.
   - HDPHC `HodoPHCParam_bh2walk`: BH2 walk refit on the mean time, with U and D
     sharing the walk shape.
-- **Events:**
-  - one BHT entry in the pion btof peak;
-  - one BH2 entry on time (|MeanTime| < 1.5 ns);
-  - one HTOF hit in the beam segment, within 2.5 ns of its peak.
 - **HTOF:** the analysis HDPRM has no HTOF calibration, so it is done in
   `htof-three.cc`.
   - TDC offsets and ADC pedestal/MIP are taken from `HodoParam_0`.
   - The walk of the beam segment is fitted on the mean time (t_U + t_D)/2 against BH2
     CTime0: Type 1 with p0, p1 shared by U and D, as for BH2.
 
-The beam pions hit HTOF segment 19 (and 20):
+### Event selection
 
-| HTOF hits of the beam-pion events | HTOF walk of segment 19 (after) |
+1. **BH2 (in the analyzer):** exactly one BH2 hit, with one entry whose MeanTime is in
+   `T0_Time` (−5 to 5 ns). BH2 is the time reference of the other two counters, so
+   events with more than one BH2 hit are not used.
+2. **HTOF beam segment:** with HS off the beam pions hit HTOF segment 19, and 20 next to
+   it. The event must have at least one HTOF hit (in the analyzer), and exactly one hit
+   in the segment used (19 or 20, one at a time).
+3. **BHT, beam pion:** exactly one BHT entry with t_BHT − t_BH2 within ±0.8 ns of the
+   pion peak (red lines). This drops other particles (e.g. pbar, far outside the window)
+   and events with two BHT entries in the peak, where the BHT time is ambiguous.
+4. **HTOF time:** t_HTOF − t_BH2 of that hit within ±2.5 ns of its peak (red lines), before
+   the walk correction. This drops accidental HTOF hits.
+5. Pairs of segments (BHT × BH2, HTOF × BH2) with fewer than 30 events are dropped,
+   because their mean cannot be removed well.
+
+| HTOF hits of the events with a beam pion (step 3) | t_BHT − t_BH2 of all BHT entries (step 3) |
 |---|---|
-| ![](images/hodo-time-resolution/hsoff-htof-occupancy.png) | ![](images/hodo-time-resolution/hsoff-htof-walk.png) |
+| ![](images/hodo-time-resolution/hsoff-htof-occupancy.png) | ![](images/hodo-time-resolution/hsoff-sel-bht.png) |
+
+| t_HTOF − t_BH2 of the hit in segment 19 (step 4) | HTOF walk of segment 19 (after) |
+|---|---|
+| ![](images/hodo-time-resolution/hsoff-sel-htof.png) | ![](images/hodo-time-resolution/hsoff-htof-walk.png) |
+
+Run 2570, HTOF segment 19.
 
 ## Three-counter method
 
