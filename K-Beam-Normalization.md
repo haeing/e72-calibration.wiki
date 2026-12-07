@@ -44,11 +44,6 @@ For run r:
   plus the track resolution; ±8 mm keeps 95.0%, ±12 mm 97.3% of the true-K
   single tracks.
 
-  An earlier, tighter selection (exactly 1 BLC track, matched within ±8 mm to
-  the nearest good BH2 hit, exactly 1 good BH2 hit) gave ε_BLC = 0.88. It lost
-  4.9% in the ±8 mm window, 1.9% to a second good BH2 hit and 1.5% to a second
-  BLC track; the last two grow with the beam rate.
-
 ## Values
 
 | | run 2448 (TRIG-A) | run 2454 (TRIG-D) |
@@ -57,7 +52,6 @@ For run r:
 | f_K | 0.8913 ± 0.0007 | 0.8892 ± 0.0029 |
 | ε_BLC | 0.9346 ± 0.0006 | 0.9313 ± 0.0024 |
 | f_K · ε_BLC | 0.8331 ± 0.0008 | 0.8281 ± 0.0034 |
-| ε_BLC, tight selection (comparison) | 0.8805 ± 0.0008 | 0.8778 ± 0.0032 |
 
 Errors are binomial (statistical). The remaining loss of ε_BLC is mostly no BLC
 track at all (3.6%: no BcIn track 2.4%, no BcOut track 1.2%).
