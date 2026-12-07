@@ -240,6 +240,105 @@ distributions are broad and flat, so these bins are excluded from the fit.
 
 ![](images/tpc-resolution/b0-slices-outer-large-alpha.png)
 
+## Drift dependence
+
+The model removes the explicit y (drift) dependence:
+
+- the constant term $\sigma_0$ and the diffusion term $D_T^2 L/N_\mathrm{eff}$ carry all of it;
+- the angular term $h^2\tan^2\alpha/(12 N_\mathrm{eff}')$ is assumed to be the
+  same at every drift length.
+
+To check this, $\sigma$ vs tan α is measured separately in six drift bins
+(0-100, ..., 500-600 mm, all drift lengths; the summary figures above use only
+drift < 300 mm for the angle). In each drift bin the row direction is fitted
+with
+
+```math
+\sigma_\mathrm{row}^2 = s_0^2 + \frac{h^2 \tan^2\alpha}{12\, p_5}
+```
+
+in |tan α| < 1, with $h$ = pad length fixed.
+
+- $s_0$ is the resolution at α = 0 in that drift bin, i.e. the model's
+  $\sqrt{\sigma_0^2 + D_T^2 L/N_\mathrm{eff}}$.
+- If the model holds, $s_0$ follows that curve and $p_5$ does not depend on
+  the drift length.
+
+Macro: `tpc-calib/resolution/resolution-drift.cc`. Results:
+
+- `result/resolution-drift-b0-all.{pdf,root,txt}`;
+- `result/resolution-drift-2451.{pdf,root,txt}`;
+- all slice fits in `-slices.pdf`.
+
+### $s_0$ and $p_5$ per drift bin
+
+| drift [mm] | 0-100 | 100-200 | 200-300 | 300-400 | 400-500 | 500-600 |
+|---|---|---|---|---|---|---|
+| B = 0 outer $s_0$ [mm] | 1.05 | 1.12 | 1.16 | 1.24 | 1.34 | 1.36 |
+| B = 0 outer $p_5$ | 1.88 | 2.26 | 2.05 | 2.34 | 2.46 | 2.28 |
+| B = 0 inner $s_0$ [mm] | 0.98 | 1.17 | 1.57 | 1.60 | 1.48 | 1.37 |
+| B = 0 inner $p_5$ | 0.29 | 0.90 | 0.54 | 0.56 | 0.65 | 0.54 |
+| B = 1 outer $s_0$ [mm] | 0.52 | 0.48 | 0.42 | 0.40 | 0.39 | 0.44 |
+| B = 1 outer $p_5$ | 6.8 | 8.3 | 8.0 | 8.6 | 7.8 | 6.5 |
+| B = 1 inner $s_0$ [mm] | 0.54 | 0.67 | 0.52 | 0.51 | 0.58 | 0.61 |
+| B = 1 inner $p_5$ | 7.0 | 9.5 | 9.5 | 10.4 | 8.9 | 10.0 |
+
+Model curve from the global fit, for comparison:
+
+- B = 0 outer ($p_0$ 0.956, $p_2$ 0.430): 1.00 mm at $L$ = 50 mm, 1.39 mm at
+  $L$ = 550 mm. This agrees with $s_0$ (1.05 and 1.36).
+- B = 0 inner ($p_0$ 1.265, $p_2$ 0.464): 1.29 mm at $L$ = 50 mm, 1.57 mm at
+  $L$ = 550 mm. $s_0$ is not monotonic.
+
+### B = 0 (FTOF + HTOF calibration 2594)
+
+| inner | outer |
+|---|---|
+| ![](images/tpc-resolution/b0-drift-inner-row-tan.png) | ![](images/tpc-resolution/b0-drift-outer-row-tan.png) |
+| ![](images/tpc-resolution/b0-drift-inner-y-tan.png) | ![](images/tpc-resolution/b0-drift-outer-y-tan.png) |
+
+| $s_0$ vs drift | $p_5$ vs drift |
+|---|---|
+| ![](images/tpc-resolution/b0-drift-s0.png) | ![](images/tpc-resolution/b0-drift-p5.png) |
+
+- **Outer:** the model holds.
+  - $s_0$ rises smoothly with drift (diffusion) and agrees with
+    $\sqrt{p_0^2 + p_2^2 L/100}$.
+  - $p_5$ is flat within ~±10% (1.9-2.5).
+  - Removing the y dependence through the diffusion term is justified here.
+- **Inner:** $s_0$ jumps at drift 200-400 mm (1.57-1.60 mm), the beam height
+  ($y \approx 0$).
+  - This is not diffusion; it points to occupancy or beam tracks near the beam.
+  - $p_5$ is ~0.55, except in the first two bins (few points).
+- **$\sigma_y$ vs tan α:** flat (1-1.3 mm) in drift 100-500 mm, and larger at
+  drift 0-100 and 500-600 mm.
+
+### B = 1 (run 2451, helix)
+
+| inner | outer |
+|---|---|
+| ![](images/tpc-resolution/b1-drift-inner-row-tan.png) | ![](images/tpc-resolution/b1-drift-outer-row-tan.png) |
+| ![](images/tpc-resolution/b1-drift-inner-y-tan.png) | ![](images/tpc-resolution/b1-drift-outer-y-tan.png) |
+
+| $s_0$ vs drift | $p_5$ vs drift |
+|---|---|
+| ![](images/tpc-resolution/b1-drift-s0.png) | ![](images/tpc-resolution/b1-drift-p5.png) |
+
+- **$s_0$:** the outer value improves with drift (0.52 -> 0.39 mm), the
+  opposite of diffusion. A constant $p_0$ with $p_2 = 0$ is only an average.
+- **Saturation:** $\sigma_\mathrm{row}$ saturates above |tan α| ~ 1 (at
+  1.0-1.5 mm) only in drift 100-500 mm.
+  - In drift 0-100 mm it keeps rising, as at B = 0: ~4 mm in the outer
+    layers, 3.6 mm at tan α = 0.85 in the inner layers.
+  - In drift 500-600 mm it rises to ~2.3 mm.
+  - The helix pull windows are the same for all drift lengths, so the
+    saturation is not only a track-finding effect. It may be related to the
+    cluster width (electron spread), which changes with drift.
+- **$p_5$** (|tan α| < 1) varies between 6.5 and 10.4 with drift. The angular
+  term is not drift-independent at B = 1.
+- **$\sigma_y$ (outer):** 1.0-1.8 mm at drift 0-100 mm, rising with α;
+  best (0.6 mm) at drift 300-400 mm.
+
 ## GenFit with the measured B = 1 parameters
 
 Run 2447, KalmanFitterRefTrack 5-20 iterations. Hit errors:
@@ -271,9 +370,13 @@ the Lambda mass resolution does not improve. Possible reasons:
 
 - **B = 1 angular term ($p_5$ = 8-16)** would mean 5-30 times more effective
   clusters than at B = 0. The pad length and the ionization statistics do not
-  depend on the field, so this is likely an artefact of the helix track
-  finding, which uses E42 weights and pull windows 3 and 6. Check with wider
-  windows, or iterate: E72 parameters -> TPCPRM -> tracking.
+  depend on the field. Suspected: the helix track finding, which uses E42
+  weights and pull windows 3 and 6. But the saturation at large α is absent
+  at drift 0-100 mm (see Drift dependence), so a drift-dependent effect such as
+  the cluster width may also contribute. Next checks:
+  - cluster size per drift bin;
+  - wider pull windows;
+  - iterating E72 parameters -> TPCPRM -> tracking.
 - **B = 0 inner $p_0$** differs between FTOF and HTOF calibration runs; beam-like
   tracks to be separated (|u0|, |v0| small).
 - **$\sigma_y$ vs drift at B = 0** should be done in dip-angle bins.
@@ -285,8 +388,9 @@ the Lambda mass resolution does not improve. Possible reasons:
   (y < 0).
 - **GenFit hit covariance:** use the rotated 2×2 form ($\sigma_\mathrm{row}$ along the
   row, pad length$/\sqrt{12}$ radially).
-- **Missing HS-off runs** (2581 2590 2592 2595 2596): the tape recall did not
-  happen.
+- **Missing HS-off runs** (FTOF 2581 2590 2592, HTOF calibration 2595 2596):
+  still on tape. Only 2594 (TPCHit v2) of the HTOF calibration runs is
+  included.
 
 ## Files
 
