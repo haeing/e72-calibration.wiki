@@ -43,6 +43,50 @@ For run r:
   plus the track resolution; ±8 mm keeps 95.0%, ±12 mm 97.3% of the true-K
   single tracks.
 
+## Selected K⁻ in K18Tracking (which branches to use)
+
+`bin/K18Tracking` (`usr/UserK18Tracking.cc`) applies the selection above to every event and
+stores the result. Analyses that use only selected beam K⁻ should take these branches and not
+rebuild the selection. All events are kept, so f_K and ε_BLC can be counted from the same file.
+
+| branch | type | meaning |
+|---|---|---|
+| `kbeamK` | int | 1: true K. At least one BHT × BH2 pair (`btofAll`) with BH2 MeanTime in USER `T0_Time` (\|t\| < 5 ns) and btof in USER `KBEAM_BtofK`. 0: no such pair. −1: the USER file has no `KBEAM_BtofK`, not judged |
+| `kbeamBtof` | double | btof of the K-timed pair nearest to the window center [ns]; NaN if `kbeamK` ≠ 1 |
+| `kbeamKSeg` | vector<int> | BH2 segments of the K-timed pairs (each once) |
+| `kbeamTrack` | int | index of the selected BLC (K18) track, in the order of the per-track branches (`pk18`, `xin`, …, `xBh2`): the track nearest to a `kbeamKSeg` segment center at BH2 among tracks with `rkStatusBeam` = 1 and \|`yBh2`\| < 50 mm, if \|dx\| < 12 mm; −1 if none |
+| `kbeamDx` | double | `xBh2` − `BH2SegCenter` of that nearest track [mm], also when it is outside 12 mm; NaN if there is no such track or `kbeamK` ≠ 1 |
+| `kbeamNTrack` | int | number of tracks within the 12 mm window (> 1: more than one candidate; `kbeamTrack` is the nearest) |
+
+The K window `KBEAM_BtofK` is the K peak of the beam momentum ± 4σ (σ = 0.23 ns). With the per-run
+BHT offsets ([Hodoscope-Time-Resolution](Hodoscope-Time-Resolution), `hodo-btof`) the pion is at 0 and
+the K peak does not move between runs, so one window per momentum is used:
+
+| momentum | USER file | `KBEAM_BtofK` [ns] |
+|---|---|---|
+| 715 MeV/c | `UserParam_e72_kbeam_715` | −6.370 … −4.530 |
+| 735 MeV/c | `UserParam_e72_kbeam_735` | −6.055 … −4.215 |
+| 755 MeV/c | `UserParam_e72_kbeam_755` | −5.840 … −4.000 |
+
+The per-run confs `param/conf/analyzer_e72_btof_run0NNNN.conf` set this USER file, the per-run BHT
+offsets, the BH2 walk (`HodoPHCParam_bh2walk`) and the channel map of the beam time. Use them.
+
+How to use:
+
+- beam K⁻ with a BLC beam track (N_K^trk normalization): `kbeamK == 1 && kbeamTrack >= 0`; take the beam
+  track as element `kbeamTrack` of the per-track branches.
+- beam K⁻ without the BLC requirement (N_K normalization): `kbeamK == 1`.
+- f_K = N(`kbeamK == 1`) / N(trigger) and ε_BLC = N(`kbeamTrack >= 0`) / N(`kbeamK == 1`), both in
+  K-beam-trigger events: trig_pat 19 (TRIG-D-PS); trig_pat 16 in runs 2448, 4323 and 4325, where the
+  DAQ took only the K-beam trigger.
+- The flags do not check the trigger. Physics-trigger events (TRIG-A/B) can also have `kbeamK == 1`.
+
+Check (run 2454, 701 628 events): the flags agree event by event with the selection recomputed from
+`btofAll`, `btofBh2MeanTime`, `btofBh2Seg`, `rkStatusBeam`, `xBh2`, `yBh2` (0 differences). In the
+11 997 TRIG-D-PS events, f_K = 10 668 / 11 997 = 0.8892 and ε_BLC = 9 937 / 10 668 = 0.9315; with the
+window fitted in this run (`kbeam-norm-factors.cc`, −5.151 ± 0.888 ns) 0.8891 and 0.9317. 22 true K
+have more than one track in the 12 mm window.
+
 ## Values
 
 | | run 2448 (TRIG-A) | run 2454 (TRIG-D) |
