@@ -21,6 +21,7 @@ Per-run K⁻ count for the normalization of [[K⁻ beam normalization|K-Beam-Nor
 | N_K^sel | base × f_sel: K⁻ selected with `kbeamSel = 1` (BLC track, BAC); use it when the beam K⁻ is selected with `kbeamSel` (N_K × ε_BLC differs from it by < 0.1%) |
 
 - Runs before 2454 (bit 19 is not TRIG-D-PS) and runs without K-beam trigger events: no measured ratios; the trigger-weighted average of the runs from 2454 on with the same momentum (Nov 2025) or of the same beam time (2026) is used (column `ratios` = avg).
+- Not used (column `ratios` = excluded; no N_K, not in the averages or sums): 4578 (no BLC track reconstructed in the K18Tracking DST).
 - 2026: the count is from TRIG-D-PS events × prescale for all runs (most Nov 2026 runs have no scaler file). Runs with only TRIG-A-PS recorded have no K count (listed below).
 
 ## Sum per beam time
@@ -28,10 +29,10 @@ Per-run K⁻ count for the normalization of [[K⁻ beam normalization|K-Beam-Nor
 | beam time | p [MeV/c] | target | run type | runs | runs with N_K | K-Beam (scaler) | DAQ-Eff | base | N_K | N_K^sel |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2025Nov | 715 | LH2 | E72Physics | 63 | 63 | 6.678e+08 | 0.8188 | 5.468e+08 | 4.655e+08 | 4.35e+08 |
-| 2025Nov | 735 | LH2 | E72Physics | 141 | 141 | 1.324e+09 | 0.7525 | 9.963e+08 | 8.816e+08 | 8.111e+08 |
+| 2025Nov | 735 | LH2 | E72Physics | 139 | 139 | 1.321e+09 | 0.7521 | 9.936e+08 | 8.793e+08 | 8.09e+08 |
 | 2025Nov | 755 | LH2 | E72Physics | 46 | 46 | 5.812e+08 | 0.7964 | 4.628e+08 | 4.195e+08 | 3.939e+08 |
 | 2026Apr | 735 | LH2 | E72Physics | 7 | 7 | 6.729e+07 | 0.7801 | 5.257e+07 | 4.004e+07 | 3.643e+07 |
-| 2026Nov | 735 | LH2 | E72Physics | 25 | 11 | 4.788e+07 | 0.8361 | 8.685e+07 | 7.514e+07 | 6.86e+07 |
+| 2026Nov | 735 | LH2 | E72Physics | 24 | 10 | 4.788e+07 | 0.8361 | 8.641e+07 | 7.476e+07 | 6.86e+07 |
 | 2026Nov | 735 | empty | E72Physics | 15 | 13 | 9.476e+07 | 0.8629 | 9.216e+07 | 8.022e+07 | 7.52e+07 |
 
 K-Beam and DAQ-Eff: sum and K-Beam-weighted mean over the runs with a scaler file; base, N_K, N_K^sel: sum over the runs with N_K (2026 base = TRIG-D-PS events × prescale).
@@ -39,7 +40,7 @@ K-Beam and DAQ-Eff: sum and K-Beam-weighted mean over the runs with a scaler fil
 - Check 2026Apr: in the 7 runs with both, TRIG-D-PS events × 600 / (K-Beam × DAQ-Eff) = 1.0016 (median; 0.993–1.005).
 - Check 2026Nov: in the 15 runs with both, TRIG-D-PS events × 600 / (K-Beam × DAQ-Eff) = 1.0054 (median; 1.001–1.016).
 
-E72Physics runs only. The 9 Beam / KBeam runs inside the E72Physics run lists (2448 KBeam, 2609 KBeam, 2610 Beam, 2647 Beam, 2680 Beam, 2774 Beam, 2775 Beam, 3772 Beam, 3773 KBeam) are not summed; they are in the per-run table.
+E72Physics runs only. The 11 Beam / KBeam runs inside the E72Physics run lists (2293 Beam, 2294 KBeam, 2448 KBeam, 2609 KBeam, 2610 Beam, 2647 Beam, 2680 Beam, 2774 Beam, 2775 Beam, 3772 Beam, 3773 KBeam) are not summed; they are in the per-run table.
 
 ## Measured ratios (median)
 
@@ -51,7 +52,7 @@ Only runs from 2454 on with ≥ 500 K-beam triggers measure the ratios (runs bef
 | 2025Nov | 735 | 14 | 0.8909 | 0.9318 | 0.9994 | 1.0000 | 0.8299 |
 | 2025Nov | 755 | 46 | 0.9108 | 0.9429 | 0.9995 | 1.0000 | 0.8605 |
 | 2026Apr | 735 | 7 | 0.7615 | 0.9090 | 0.9994 | 1.0000 | 0.6914 |
-| 2026Nov | 735 | 24 | 0.8680 | 0.9337 | 0.9994 | 1.0000 | 0.8094 |
+| 2026Nov | 735 | 23 | 0.8685 | 0.9338 | 0.9994 | 1.0000 | 0.8095 |
 
 ## Runs without N_K (18)
 
@@ -85,8 +86,8 @@ No K-beam trigger event in the data (only TRIG-A-PS recorded): 3772 (Beam, LH2),
 | 2290 | 2025Nov | 735 | LH2 | E72Physics | 864 | 0.8846 | 0.9202 | 0.9993 | 0.9999 | 0.8133 | avg | 2.096e+07 | 0.7853 | scaler | 1.456e+07 | 1.339e+07 |
 | 2291 | 2025Nov | 735 | LH2 | E72Physics | 624 | 0.8846 | 0.9202 | 0.9993 | 0.9999 | 0.8133 | avg | 1.513e+07 | 0.7823 | scaler | 1.047e+07 | 9.629e+06 |
 | 2292 | 2025Nov | 735 | LH2 | E72Physics | 485 | 0.8846 | 0.9202 | 0.9993 | 0.9999 | 0.8133 | avg | 1.288e+07 | 0.7743 | scaler | 8.823e+06 | 8.112e+06 |
-| 2293 | 2025Nov | 735 | LH2 | E72Physics | 0 | 0.8846 | 0.9202 | 0.9993 | 0.9999 | 0.8133 | avg | 1.411e+06 | 0.9881 | scaler | 1.234e+06 | 1.134e+06 |
-| 2294 | 2025Nov | 735 | LH2 | E72Physics | 0 | 0.8846 | 0.9202 | 0.9993 | 0.9999 | 0.8133 | avg | 1.26e+06 | 0.9793 | scaler | 1.091e+06 | 1.003e+06 |
+| 2293 | 2025Nov | 735 | LH2 | Beam | 0 | 0.8846 | 0.9202 | 0.9993 | 0.9999 | 0.8133 | avg | 1.411e+06 | 0.9881 | scaler | 1.234e+06 | 1.134e+06 |
+| 2294 | 2025Nov | 735 | LH2 | KBeam | 0 | 0.8846 | 0.9202 | 0.9993 | 0.9999 | 0.8133 | avg | 1.26e+06 | 0.9793 | scaler | 1.091e+06 | 1.003e+06 |
 | 2295 | 2025Nov | 735 | LH2 | E72Physics | 0 | 0.8846 | 0.9202 | 0.9993 | 0.9999 | 0.8133 | avg | 1.15e+07 | 0.7750 | scaler | 7.881e+06 | 7.246e+06 |
 | 2296 | 2025Nov | 735 | LH2 | E72Physics | 0 | 0.8846 | 0.9202 | 0.9993 | 0.9999 | 0.8133 | avg | 1.052e+07 | 0.7713 | scaler | 7.175e+06 | 6.597e+06 |
 | 2297 | 2025Nov | 735 | LH2 | E72Physics | 0 | 0.8846 | 0.9202 | 0.9993 | 0.9999 | 0.8133 | avg | 1.028e+07 | 0.7809 | scaler | 7.102e+06 | 6.53e+06 |
@@ -329,21 +330,21 @@ No K-beam trigger event in the data (only TRIG-A-PS recorded): 3772 (Beam, LH2),
 | 3778 | 2026Apr | 735 | LH2 | E72Physics | 17425 | 0.7615 | 0.9090 | 0.9988 | 1.0000 | 0.6914 | run | 1.338e+07 | 0.7777 | trigx600 | 7.962e+06 | 7.229e+06 |
 | 3779 | 2026Apr | 735 | LH2 | E72Physics | 4805 | 0.7580 | 0.9069 | 0.9997 | 1.0000 | 0.6872 | run | 3.708e+06 | 0.7763 | trigx600 | 2.185e+06 | 1.981e+06 |
 | 3781 | 2026Apr | 735 | LH2 | E72Physics | 2133 | 0.7623 | 0.9059 | 0.9986 | 1.0000 | 0.6896 | run | 1.653e+06 | 0.7793 | trigx600 | 9.756e+05 | 8.826e+05 |
-| 4292 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9301 | 0.9994 | 1.0000 | 0.8127 | avg | — | — | none | — | — |
-| 4313 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9301 | 0.9994 | 1.0000 | 0.8127 | avg | — | — | none | — | — |
-| 4316 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9301 | 0.9994 | 1.0000 | 0.8127 | avg | — | — | none | — | — |
-| 4317 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9301 | 0.9994 | 1.0000 | 0.8127 | avg | — | — | none | — | — |
-| 4321 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9301 | 0.9994 | 1.0000 | 0.8127 | avg | — | — | none | — | — |
-| 4324 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9301 | 0.9994 | 1.0000 | 0.8127 | avg | — | — | none | — | — |
+| 4292 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9316 | 0.9994 | 1.0000 | 0.8139 | avg | — | — | none | — | — |
+| 4313 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9316 | 0.9994 | 1.0000 | 0.8139 | avg | — | — | none | — | — |
+| 4316 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9316 | 0.9994 | 1.0000 | 0.8139 | avg | — | — | none | — | — |
+| 4317 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9316 | 0.9994 | 1.0000 | 0.8139 | avg | — | — | none | — | — |
+| 4321 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9316 | 0.9994 | 1.0000 | 0.8139 | avg | — | — | none | — | — |
+| 4324 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9316 | 0.9994 | 1.0000 | 0.8139 | avg | — | — | none | — | — |
 | 4325 | 2026Nov | 735 | LH2 | E72Physics | 179470 | 0.8849 | 0.9367 | 0.9995 | 1.0000 | 0.8285 | run | — | — | trigx8 | 1.27e+06 | 1.189e+06 |
-| 4327 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9301 | 0.9994 | 1.0000 | 0.8127 | avg | — | — | none | — | — |
+| 4327 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9316 | 0.9994 | 1.0000 | 0.8139 | avg | — | — | none | — | — |
 | 4328 | 2026Nov | 735 | empty | E72Physics | 3459 | 0.8737 | 0.9358 | 0.9996 | 1.0000 | 0.8173 | run | — | — | trigx600 | 1.813e+06 | 1.696e+06 |
-| 4360 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9301 | 0.9994 | 1.0000 | 0.8127 | avg | — | — | none | — | — |
-| 4361 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9301 | 0.9994 | 1.0000 | 0.8127 | avg | — | — | none | — | — |
+| 4360 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9316 | 0.9994 | 1.0000 | 0.8139 | avg | — | — | none | — | — |
+| 4361 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9316 | 0.9994 | 1.0000 | 0.8139 | avg | — | — | none | — | — |
 | 4362 | 2026Nov | 735 | empty | E72Physics | 17250 | 0.8699 | 0.9297 | 0.9996 | 1.0000 | 0.8083 | run | — | — | trigx600 | 9.003e+06 | 8.366e+06 |
-| 4405 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9301 | 0.9994 | 1.0000 | 0.8127 | avg | — | — | none | — | — |
-| 4413 | 2026Nov | 735 | empty | E72Physics | 0 | 0.8742 | 0.9301 | 0.9994 | 1.0000 | 0.8127 | avg | 1.54e+06 | 0.9822 | none | — | — |
-| 4414 | 2026Nov | 735 | empty | E72Physics | 0 | 0.8742 | 0.9301 | 0.9994 | 1.0000 | 0.8127 | avg | 9.239e+05 | 0.9787 | none | — | — |
+| 4405 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9316 | 0.9994 | 1.0000 | 0.8139 | avg | — | — | none | — | — |
+| 4413 | 2026Nov | 735 | empty | E72Physics | 0 | 0.8742 | 0.9316 | 0.9994 | 1.0000 | 0.8139 | avg | 1.54e+06 | 0.9822 | none | — | — |
+| 4414 | 2026Nov | 735 | empty | E72Physics | 0 | 0.8742 | 0.9316 | 0.9994 | 1.0000 | 0.8139 | avg | 9.239e+05 | 0.9787 | none | — | — |
 | 4415 | 2026Nov | 735 | empty | E72Physics | 16842 | 0.8690 | 0.9366 | 0.9993 | 1.0000 | 0.8133 | run | 1.171e+07 | 0.8611 | trigx600 | 8.781e+06 | 8.218e+06 |
 | 4417 | 2026Nov | 735 | empty | E72Physics | 6295 | 0.8618 | 0.9403 | 0.9988 | 1.0000 | 0.8094 | run | 4.368e+06 | 0.8601 | trigx600 | 3.255e+06 | 3.057e+06 |
 | 4419 | 2026Nov | 735 | empty | E72Physics | 14433 | 0.8733 | 0.9335 | 0.9993 | 1.0000 | 0.8147 | run | 1.001e+07 | 0.8599 | trigx600 | 7.562e+06 | 7.055e+06 |
@@ -355,15 +356,15 @@ No K-beam trigger event in the data (only TRIG-A-PS recorded): 3772 (Beam, LH2),
 | 4427 | 2026Nov | 735 | empty | E72Physics | 14239 | 0.8727 | 0.9426 | 0.9992 | 1.0000 | 0.8220 | run | 9.9e+06 | 0.8613 | trigx600 | 7.456e+06 | 7.022e+06 |
 | 4428 | 2026Nov | 735 | empty | E72Physics | 14335 | 0.8675 | 0.9414 | 0.9991 | 1.0000 | 0.8159 | run | 9.942e+06 | 0.8599 | trigx600 | 7.462e+06 | 7.018e+06 |
 | 4429 | 2026Nov | 735 | empty | E72Physics | 18737 | 0.8737 | 0.9411 | 0.9995 | 1.0000 | 0.8218 | run | 1.306e+07 | 0.8585 | trigx600 | 9.823e+06 | 9.239e+06 |
-| 4456 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9301 | 0.9994 | 1.0000 | 0.8127 | avg | — | — | none | — | — |
-| 4457 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9301 | 0.9994 | 1.0000 | 0.8127 | avg | — | — | none | — | — |
+| 4456 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9316 | 0.9994 | 1.0000 | 0.8139 | avg | — | — | none | — | — |
+| 4457 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9316 | 0.9994 | 1.0000 | 0.8139 | avg | — | — | none | — | — |
 | 4458 | 2026Nov | 735 | LH2 | E72Physics | 10789 | 0.8665 | 0.9338 | 0.9995 | 1.0000 | 0.8088 | run | 7.702e+06 | 0.8360 | trigx600 | 5.609e+06 | 5.236e+06 |
 | 4460 | 2026Nov | 735 | LH2 | E72Physics | 18938 | 0.8660 | 0.9350 | 0.9995 | 1.0000 | 0.8093 | run | 1.347e+07 | 0.8354 | trigx600 | 9.84e+06 | 9.196e+06 |
 | 4461 | 2026Nov | 735 | LH2 | E72Physics | 18771 | 0.8673 | 0.9311 | 0.9994 | 1.0000 | 0.8070 | run | 1.34e+07 | 0.8365 | trigx600 | 9.768e+06 | 9.089e+06 |
 | 4462 | 2026Nov | 735 | LH2 | E72Physics | 18558 | 0.8701 | 0.9323 | 0.9993 | 1.0000 | 0.8106 | run | 1.33e+07 | 0.8364 | trigx600 | 9.689e+06 | 9.026e+06 |
-| 4578 | 2026Nov | 735 | LH2 | E72Physics | 741 | 0.8650 | 0.0000 | — | — | 0.0000 | run | — | — | trigx600 | 3.846e+05 | 0 |
-| 4579 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9301 | 0.9994 | 1.0000 | 0.8127 | avg | — | — | none | — | — |
-| 4580 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9301 | 0.9994 | 1.0000 | 0.8127 | avg | — | — | none | — | — |
+| 4578 | 2026Nov | 735 | LH2 | E72Physics | 741 | 0.8650 | 0.0000 | — | — | 0.0000 | excluded | — | — | none | — | — |
+| 4579 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9316 | 0.9994 | 1.0000 | 0.8139 | avg | — | — | none | — | — |
+| 4580 | 2026Nov | 735 | LH2 | E72Physics | 0 | 0.8742 | 0.9316 | 0.9994 | 1.0000 | 0.8139 | avg | — | — | none | — | — |
 | 4581 | 2026Nov | 735 | LH2 | E72Physics | 10939 | 0.8636 | 0.9081 | 0.9994 | 1.0000 | 0.7838 | run | — | — | trigx600 | 5.668e+06 | 5.144e+06 |
 | 4582 | 2026Nov | 735 | LH2 | E72Physics | 12278 | 0.8669 | 0.9039 | 0.9996 | 1.0000 | 0.7833 | run | — | — | trigx600 | 6.386e+06 | 5.77e+06 |
 | 4584 | 2026Nov | 735 | LH2 | E72Physics | 7677 | 0.8575 | 0.9037 | 0.9992 | 1.0000 | 0.7743 | run | — | — | trigx600 | 3.95e+06 | 3.566e+06 |
