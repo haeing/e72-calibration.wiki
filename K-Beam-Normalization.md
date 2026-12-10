@@ -21,6 +21,8 @@ For run r:
   only from events with this beam-track selection. In that case do **not**
   correct the yield again for the BLC tracking efficiency (double counting).
 
+Per-run values and the sums per beam time: [[K⁻ beam count per run|K-Beam-Run-Table]].
+
 ## Definitions (offline, from K-beam-trigger events)
 
 - K-beam trigger sample: TriggerFlag seg 19 (TRIG-D-PS) from run 2454;

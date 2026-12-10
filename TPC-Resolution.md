@@ -12,7 +12,7 @@ Runs used (all JPARC 2025 Nov):
 | B = 1 dip-angle cuts, per drift bin | 1 T | same set B | 2.5M |
 | B = 1 self-consistency rerun | 1 T | same set B | 2.5M |
 | B = 1 first measurement (map `e72_0`) | 1 T | 2451 | 1M |
-| TPCPOS `e72_p2a` (used for the B = 1 sample) | 1 T | iteration 1 on set A (2447 2449 2450 2452 2453 2454 2456 2457 2458 2459), iteration 2 on set B; validated on set A | 2.5M per set |
+| TPCPOS `e72_1` (study name `e72_p2a`; used for the B = 1 sample) | 1 T | iteration 1 on set A (2447 2449 2450 2452 2453 2454 2456 2457 2458 2459), iteration 2 on set B; validated on set A | 2.5M per set |
 | TPCPRM y offsets (used for the B = 1 sample) | 1 T | derived on set A, validated on set B | 2.5M |
 | **B = 0 final (TPCPRM values)** | 0 | FTOF **2581 2585 2587 2589 2590 2592** + HTOF calib **2594 2595 2596** | 4.35M |
 | B = 0 slope cuts, per drift bin | 0 | same 9 runs | 4.35M |
@@ -150,7 +150,7 @@ Binning:
 
 ### B = 1 (helix): DstTPCHelixCalibration
 
-- Conf `analyzer_e72_calib_2447_2468_p2ay1.conf` (TPCPOS `e72_p2a`, TPCPRM
+- Conf `analyzer_e72_calib_2447_2468.conf` (TPCPOS `e72_1`, TPCPRM
   with the y offsets), TPCHit v3.
 - I5 set B: runs 2451 2460 2462 2465 2466, 100 chunks x 5000 events per run =
   2.5M events, 17.4M hits.
@@ -181,7 +181,7 @@ Binning:
 - `DstTPCTracking` with `Exclusive 1` (`TPCLocalTrack`).
 - Branches: `residual_horizontal`, `residual_vertical`,
   `exresidual_horizontal`, `exresidual_vertical`, `theta_diff` (= α).
-- Conf `analyzer_e72_calib_2580_2596_r0.conf` with **`HSFLDHALL 0`**:
+- Conf `analyzer_e72_calib_2580_2596.conf` with **`HSFLDHALL 0`**:
   - `hs_field::IsOn()` is then false;
   - the fit weights use the TPCPRM B = 0 lines.
   - Note: the r0 conf has `HSFLDHALL 0.90` for these HS-off runs, so the
@@ -214,7 +214,7 @@ Binning:
     1  0  4  0.7503 0  0.0953 100  9.0  1.6908  1.0 0  1
     1  1  4  0.3871 0  0.0953 100 12.5  3.6502  1.0 0  1
 
-- B = 1: I5 set B with TPCPOS `e72_p2a` + y offsets, $p_5$ from the |tan α| fit.
+- B = 1: I5 set B with TPCPOS `e72_1` + y offsets, $p_5$ from the |tan α| fit.
   A fit on signed tan α gives $p_5$ = 8.57 / 7.44 (inner / outer); $p_0$, $p_6$, $p_7$
   are the same.
 - B = 0: FTOF (6 runs) + HTOF calib 2594-2596.
@@ -491,7 +491,7 @@ the Lambda mass resolution does not improve. Possible reasons:
 3. The B = 1 values are pulled by the track finding (see Self-consistency).
 
 **Rerun with the new parameters (running).** Run 2447 helix DST remade with
-`analyzer_e72_calib_2447_2468_p2ay1.conf` (TPCPOS `e72_p2a`, TPCPRM y offsets
+`analyzer_e72_calib_2447_2468.conf` (TPCPOS `e72_1`, TPCPRM y offsets
 and E72 resolution lines), then GenFit with the hit errors from that TPCPRM.
 Script `tpc-calib/genfit/newpar-2447.sh`, result `genfit/result/newpar-2447`.
 
