@@ -28,14 +28,9 @@ Per-run K⁻ count for the normalization of [[K⁻ beam normalization|K-Beam-Nor
 | beam time | p [MeV/c] | target | run type | runs | runs with N_K | K-Beam (scaler) | DAQ-Eff | base | N_K | N_K^sel |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2025Nov | 715 | LH2 | E72Physics | 63 | 63 | 6.678e+08 | 0.8188 | 5.468e+08 | 4.655e+08 | 4.35e+08 |
-| 2025Nov | 715 | LH2 | Beam | 5 | 5 | 8.172e+06 | 0.9935 | 8.119e+06 | 6.911e+06 | 6.459e+06 |
-| 2025Nov | 715 | LH2 | KBeam | 1 | 1 | 1.819e+06 | 0.9885 | 1.798e+06 | 1.53e+06 | 1.43e+06 |
 | 2025Nov | 735 | LH2 | E72Physics | 141 | 141 | 1.324e+09 | 0.7525 | 9.963e+08 | 8.816e+08 | 8.111e+08 |
-| 2025Nov | 735 | LH2 | KBeam | 1 | 1 | 2.172e+06 | 0.9591 | 2.083e+06 | 1.843e+06 | 1.694e+06 |
 | 2025Nov | 755 | LH2 | E72Physics | 46 | 46 | 5.812e+08 | 0.7964 | 4.628e+08 | 4.195e+08 | 3.939e+08 |
 | 2026Apr | 735 | LH2 | E72Physics | 7 | 7 | 6.729e+07 | 0.7801 | 5.257e+07 | 4.004e+07 | 3.643e+07 |
-| 2026Apr | 735 | LH2 | Beam | 1 | 0 | 1.728e+06 | 0.9994 | — | — | — |
-| 2026Apr | 735 | LH2 | KBeam | 1 | 0 | 2.36e+06 | 0.9932 | — | — | — |
 | 2026Nov | 735 | LH2 | E72Physics | 25 | 11 | 4.788e+07 | 0.8361 | 8.685e+07 | 7.514e+07 | 6.86e+07 |
 | 2026Nov | 735 | empty | E72Physics | 15 | 13 | 9.476e+07 | 0.8629 | 9.216e+07 | 8.022e+07 | 7.52e+07 |
 
@@ -44,7 +39,7 @@ K-Beam and DAQ-Eff: sum and K-Beam-weighted mean over the runs with a scaler fil
 - Check 2026Apr: in the 7 runs with both, TRIG-D-PS events × 600 / (K-Beam × DAQ-Eff) = 1.0016 (median; 0.993–1.005).
 - Check 2026Nov: in the 15 runs with both, TRIG-D-PS events × 600 / (K-Beam × DAQ-Eff) = 1.0054 (median; 1.001–1.016).
 
-Run type from `tables/runs.tsv`: Beam and KBeam runs (beam-trigger runs inside the E72Physics run lists) are listed separately and are not part of the physics normalization.
+E72Physics runs only. The 9 Beam / KBeam runs inside the E72Physics run lists (2448 KBeam, 2609 KBeam, 2610 Beam, 2647 Beam, 2680 Beam, 2774 Beam, 2775 Beam, 3772 Beam, 3773 KBeam) are not summed; they are in the per-run table.
 
 ## Measured ratios (median)
 
