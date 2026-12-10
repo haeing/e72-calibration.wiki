@@ -59,6 +59,9 @@ rebuild the selection. All events are kept, so f_K and ε_BLC can be counted fro
 | `kbeamTrack` | int | index of the selected BLC (K18) track, in the order of the per-track branches (`pk18`, `xin`, …, `xBh2`): the track nearest to a `kbeamKSeg` segment center at BH2 among tracks with `rkStatusBeam` = 1 and \|`yBh2`\| < 50 mm, if \|dx\| < 12 mm; −1 if none |
 | `kbeamDx` | double | `xBh2` − `BH2SegCenter` of that nearest track [mm], also when it is outside 12 mm; NaN if there is no such track or `kbeamK` ≠ 1 |
 | `kbeamNTrack` | int | number of tracks within the 12 mm window (> 1: more than one candidate; `kbeamTrack` is the nearest) |
+| `kbeamInBac` | int | 1: the `kbeamTrack` track, extrapolated by RK to the BAC z, is inside the BAC radiator face (115 × 115 mm, `DetSize_E72_0` BacRadiator) around the DCGEO BAC center (x = −14.2 mm, y = 0, z = −648.4 mm); 0: outside or no `kbeamTrack` |
+| `kbeamBacHit` | int | number of BAC TDC hits in USER `BAC_TDC` (700066–718849 ch), the in-time window of the BAC signal of a beam pion; later BAC peaks are not counted |
+| `kbeamSel` | int | 1: selected beam K⁻ = `kbeamK == 1 && kbeamTrack >= 0 && kbeamInBac == 1 && kbeamBacHit == 0`; 0 otherwise; −1 if `kbeamK` = −1 |
 
 The K window `KBEAM_BtofK` is the K peak of the beam momentum ± 4σ (σ = 0.23 ns). With the per-run
 BHT offsets ([Hodoscope-Time-Resolution](Hodoscope-Time-Resolution), `hodo-btof`) the pion is at 0 and
@@ -78,6 +81,8 @@ How to use:
 - beam K⁻ with a BLC beam track (N_K^trk normalization): `kbeamK == 1 && kbeamTrack >= 0`; take the beam
   track as element `kbeamTrack` of the per-track branches.
 - beam K⁻ without the BLC requirement (N_K normalization): `kbeamK == 1`.
+- selected beam K⁻ with the offline BAC veto (track through the BAC radiator, no in-time BAC hit):
+  `kbeamSel == 1`; normalize with N_K^sel = base × f_sel, f_sel = N(`kbeamSel == 1`) / N(trigger).
 - f_K = N(`kbeamK == 1`) / N(trigger) and ε_BLC = N(`kbeamTrack >= 0`) / N(`kbeamK == 1`), both in
   K-beam-trigger events: trig_pat 19 (TRIG-D-PS); trig_pat 16 in runs 2448, 4323 and 4325, where the
   DAQ took only the K-beam trigger.
@@ -88,6 +93,19 @@ Check (run 2454, 701 628 events): the flags agree event by event with the select
 11 997 TRIG-D-PS events, f_K = 10 668 / 11 997 = 0.8892 and ε_BLC = 9 937 / 10 668 = 0.9315; with the
 window fitted in this run (`kbeam-norm-factors.cc`, −5.151 ± 0.888 ns) 0.8891 and 0.9317. 22 true K
 have more than one track in the 12 mm window.
+
+### BAC (offline veto)
+
+The hardware K-beam trigger already vetoes the BAC, so the offline BAC requirement removes little from true K
+with a BLC track, but it makes the selection the same for every run and for physics-trigger events:
+
+- `BAC_TDC` window: it contains the in-time BAC peak of beam pions in every run. Checked per run with TRIG-C events
+  (no BAC veto in the trigger) with a pion-timed BHT × BH2 pair: peak 710.3k–713.5k ch, σ ≈ 1.4k–1.6k ch in Nov 2025,
+  Apr 2026 and Nov 2026 (259 of 306 runs fitted; `kbeam/bac-intime-peak.py`, `kbeam/result/bac_intime_peak.pdf`).
+- BAC position: DCGEO BAC center x = −14.2 mm (`DCGeomParam_e72_*`), radiator 115 × 115 mm.
+- In K-beam-trigger events (median over runs, [[K⁻ beam count per run|K-Beam-Run-Table]]):
+  ε_inBac = N(`kbeamInBac == 1`) / N(`kbeamTrack >= 0`) = 0.999 and
+  ε_BAC0 = N(`kbeamSel == 1`) / N(`kbeamInBac == 1`) = 1.000 in all beam times.
 
 ## Values
 
