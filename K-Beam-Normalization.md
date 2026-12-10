@@ -5,21 +5,25 @@
 For run r:
 
     N_K(r)     = S_K(r) · ε_DAQ(r) · f_K(r)
-    N_K^trk(r) = N_K(r) · ε_BLC(r)
+    N_K^sel(r) = S_K(r) · ε_DAQ(r) · f_sel(r),   f_sel = f_K · ε_BLC · ε_inBac · ε_BAC0
 
 | symbol | meaning | source |
 |---|---|---|
 | S_K | K-Beam scaler (= TRIG-D before prescale) | `scaler_%05d.txt`, `K-Beam` |
 | ε_DAQ | DAQ live fraction | `scaler_%05d.txt`, `DAQ-Eff` |
-| S_K·ε_DAQ | live K-beam triggers | `kbeam_statistics.txt` (K-Beam × DAQ-Eff) |
+| S_K·ε_DAQ | live K-beam triggers | `param-e72/tables/scaler.tsv` (K-Beam × DAQ-Eff); per run in [[K-Beam-Run-Table]] |
 | f_K | true-K fraction of K-beam triggers | [`kbeam/kbeam-norm-factors.cc`](https://github.com/haeing/e72-calibration/blob/main/kbeam/kbeam-norm-factors.cc) |
 | ε_BLC | BLC beam-track selection efficiency for a true K | [`kbeam/kbeam-norm-factors.cc`](https://github.com/haeing/e72-calibration/blob/main/kbeam/kbeam-norm-factors.cc) |
+| f_sel | fraction of K-beam triggers with `kbeamSel == 1` (K, BLC track, BAC) | [`kbeam/kbeam-run-table.py`](https://github.com/haeing/e72-calibration/blob/main/kbeam/kbeam-run-table.py) |
 
 - N_K: K⁻ that passed BHT and BH2 during live time. Use it when the yield
   efficiency already contains the BLC beam-track efficiency.
-- N_K^trk: K⁻ with a selected BLC beam track. Use it when the yield is counted
-  only from events with this beam-track selection. In that case do **not**
-  correct the yield again for the BLC tracking efficiency (double counting).
+- N_K^sel: K⁻ selected with `kbeamSel == 1` (BLC beam track, track through the BAC, no in-time BAC hit).
+  Use it when the yield is counted only from events with this beam-K⁻ selection. In that case do **not**
+  correct the yield again for the BLC tracking efficiency (double counting). The BAC factors are ≈ 1,
+  so N_K^sel ≈ N_K · ε_BLC (< 0.1%).
+- 2026: the scaler files are missing for most runs, so S_K · ε_DAQ is replaced by TRIG-D-PS events × 600
+  (prescale); where both exist they agree within 0.5% ([[K⁻ beam count per run|K-Beam-Run-Table]]).
 
 Per-run values and the sums per beam time: [[K⁻ beam count per run|K-Beam-Run-Table]].
 
@@ -78,7 +82,7 @@ offsets, the BH2 walk (`HodoPHCParam_bh2walk`) and the channel map of the beam t
 
 How to use:
 
-- beam K⁻ with a BLC beam track (N_K^trk normalization): `kbeamK == 1 && kbeamTrack >= 0`; take the beam
+- beam K⁻ with a BLC beam track: `kbeamK == 1 && kbeamTrack >= 0`; take the beam
   track as element `kbeamTrack` of the per-track branches.
 - beam K⁻ without the BLC requirement (N_K normalization): `kbeamK == 1`.
 - selected beam K⁻ with the offline BAC veto (track through the BAC radiator, no in-time BAC hit):
