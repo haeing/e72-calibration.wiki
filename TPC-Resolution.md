@@ -48,8 +48,8 @@ As in the analyzer (`TPCLocalTrackHelix::CalcResolution`, `TPCLocalTrack`):
 
     1  0  4  0.5031 0  0.0000 100  9.0  3.2828  0.6729 0.0000 100
     1  1  4  0.4233 0  0.0000 100 12.5  3.7283  0.5651 0.0975 100
-    0  0  4  1.2550 0  0.4951 100  9.0  0.4900  1.0738 0.1696 100
-    0  1  4  0.9507 0  0.4365 100 12.5  1.6911  0.9348 0.0000 100
+    0  0  4  1.2550 0  0.4951 100  9.0  0.5009  1.0738 0.1696 100
+    0  1  4  0.9507 0  0.4365 100 12.5  1.6957  0.9348 0.0000 100
 
 | | $p_0$ [mm] | $p_2$ | $p_5$ | $p_6$ [mm] | $p_7$ |
 |---|---|---|---|---|---|
@@ -58,7 +58,7 @@ As in the analyzer (`TPCLocalTrackHelix::CalcResolution`, `TPCLocalTrack`):
 | B = 0 inner | 1.255 | 0.495 | 0.50 | 1.074 | 0.170 |
 | B = 0 outer | 0.951 | 0.437 | 1.70 | 0.935 | 0 |
 
-B = 0 refit with the same tan α fit as B = 1 (signed, 2 % error floor): $p_5$ 0.501 / 1.696, TPCPRM has 0.490 / 1.691 (fit without the floor); the other parameters are the same.
+The tan α fit is the same for B = 1 and B = 0: signed tan α, |tan α| < 1, 2 % relative error floor.
 
 ## Figures
 
