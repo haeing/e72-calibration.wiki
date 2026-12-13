@@ -34,8 +34,9 @@ As in the analyzer (`TPCLocalTrackHelix::CalcResolution`, `TPCLocalTrack`):
 
 - Per hit, residuals along the pad row and in y: inclusive (track fitted with the hit) and exclusive (refitted without it).
   The resolution is $\sigma = \sqrt{\sigma_\mathrm{in}\,\sigma_\mathrm{ex}}$; $\sigma_\mathrm{in}$, $\sigma_\mathrm{ex}$ are core Gaussian widths (mean ± 2σ) per bin.
-- Row residual (B = 1): the hit shift along the pad row, `residual_phi` × (1 + tan² α).
-  `residual_phi` is the projection of the distance to the closest helix point, which equals shift × cos² α.
+- Row residual: the hit shift along the pad row.
+  - B = 1: `residual_phi` × (1 + tan² α). `residual_phi` is the projection of the distance to the closest helix point, which equals shift × cos² α.
+  - B = 0: `residual_horizontal` is already the shift along the row (`TPCLocalTrack`, `ResidualVectRow`: track crossing on the line through the hit along the row).
 - Fits:
   1. $\sigma_{r\phi}$ vs drift (|tan α| < 0.1) → $p_0$, $p_2$.
   2. $\sigma^2_{r\phi}$ vs tan α (drift < 300 mm, |tan α| < 1, 2 % relative error floor) → $p_5$.
@@ -54,10 +55,10 @@ As in the analyzer (`TPCLocalTrackHelix::CalcResolution`, `TPCLocalTrack`):
 |---|---|---|---|---|---|
 | B = 1 inner | 0.503 | 0 | 3.28 | 0.673 | 0 |
 | B = 1 outer | 0.423 | 0 | 3.73 | 0.565 | 0.098 |
-| B = 0 inner | 1.255 | 0.495 | 0.49 | 1.074 | 0.170 |
-| B = 0 outer | 0.951 | 0.437 | 1.69 | 0.935 | 0 |
+| B = 0 inner | 1.255 | 0.495 | 0.50 | 1.074 | 0.170 |
+| B = 0 outer | 0.951 | 0.437 | 1.70 | 0.935 | 0 |
 
-B = 0 is still with `residual_phi` (not yet the along-row shift).
+B = 0 refit with the same tan α fit as B = 1 (signed, 2 % error floor): $p_5$ 0.501 / 1.696, TPCPRM has 0.490 / 1.691 (fit without the floor); the other parameters are the same.
 
 ## Figures
 
@@ -112,10 +113,10 @@ fitted in six drift intervals (|tan α| < 1, 2 % error floor).
 | B = 1 inner $p_5$ | 4.24 | 2.59 | 3.46 | 3.74 | 2.86 | 3.12 |
 | B = 1 outer $s_0$ [mm] | 0.45 | 0.42 | 0.38 | 0.36 | 0.35 | 0.38 |
 | B = 1 outer $p_5$ | 3.29 | 3.52 | 3.81 | 4.21 | 3.94 | 3.24 |
-| B = 0 inner $s_0$ [mm] | 1.00 | 1.16 | 1.58 | 1.60 | 1.52 | 1.47 |
-| B = 0 inner $p_5$ | 0.60 | 0.80 | 0.51 | 0.55 | 0.67 | 0.65 |
-| B = 0 outer $s_0$ [mm] | 1.04 | 1.11 | 1.16 | 1.24 | 1.34 | 1.37 |
-| B = 0 outer $p_5$ | 1.55 | 2.09 | 1.98 | 2.31 | 2.25 | 2.18 |
+| B = 0 inner $s_0$ [mm] | 0.97 | 1.10 | 1.59 | 1.61 | 1.49 | 1.40 |
+| B = 0 inner $p_5$ | 0.56 | 0.79 | 0.51 | 0.53 | 0.67 | 0.66 |
+| B = 0 outer $s_0$ [mm] | 1.02 | 1.14 | 1.14 | 1.22 | 1.37 | 1.37 |
+| B = 0 outer $p_5$ | 1.52 | 2.13 | 1.75 | 2.08 | 2.38 | 1.98 |
 
 - B = 1: $p_5$ varies by about ±20 % without a clear trend; the global values (3.28 / 3.73) are inside this range.
   Outer $s_0$ improves with drift (0.45 → 0.35 mm), so the constant $p_0$ is an average.
@@ -151,7 +152,7 @@ $A \lesssim 1\times10^{-4}$ /mm, negligible for the resolution. A free $p_1$ in 
 
 ## Open issues
 
-- B = 0: refill with the along-row shift, as for B = 1.
+- B = 0 $p_5$ (0.5 / 1.7) is much smaller than B = 1 (3.3 / 3.7): a stronger angular term without field.
 - The outer B = 1 resolution depends on the sign of α; the model cannot describe it.
 - Above |tan α| ~ 1 the model underestimates the error.
 
@@ -168,7 +169,7 @@ $A \lesssim 1\times10^{-4}$ /mm, negligible for the resolution. A free $p_1$ in 
 Results in `result/`:
 
 - B = 1: `iter-ab/resolution-I5-final17-row-signed-e42`, `iter-ab/resolution-drift-I5-final17-row-signed-sys2`;
-- B = 0: `resolution-b0-all-signed-e42`, `resolution-drift-b0-all`;
+- B = 0: `resolution-b0-all-signed-sys2`, `resolution-drift-b0-all-sys2`;
 - figures: `paper/resolution-b{1,0}`;
 - attachment: `attachment-2451`.
 
