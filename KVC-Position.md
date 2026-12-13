@@ -58,16 +58,3 @@ Code: [`tpc-calib/kvc-check`](https://github.com/haeing/tpc-calib/tree/main/kvc-
 ![](images/kvc-position/run2448-segments.png)
 ![](images/kvc-position/run2448-boundaries.png)
 
-## Checks
-
-- **Simulation beam.** All K18 tracks instead of K only as the simulation beam: KVC x changes by < 0.2 mm.
-- **Run 2153.** 2153 (KBeam run of the 250 mm range) has no D5 reading.
-  - Without D5 the K18 momentum is 0.85 GeV/c and the result is wrong.
-  - With the 735 MeV/c D5 field (−1.187025 T, run 2270): 0.7415 GeV/c, as the other 735 MeV/c runs.
-- **Runs without D5.** 2213, 2264, 2266 and 2267 (analysis runs) also have no D5 reading.
-  - They are now in the param-e72 D5 table with the same 735 MeV/c value.
-  - Their K18 (K-beam table) was rerun with it.
-- **Second run, 2279–2608.** The KBeam run 2294 (after the KVC move in run 2277, "trigger rate study by moving
-  KVC") gives 209.6 mm. 2448 gives 209.3 mm.
-- **Range 1916–2278.** 2153 (Nov 13, the same tape reading of 250 mm as the pictures of 2213–2276) is used.
-  The physics runs 2263–2278 have no recorded TRIG-D-PS event, only triggers with the KVC veto.
