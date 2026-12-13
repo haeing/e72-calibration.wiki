@@ -4,23 +4,30 @@ Measured hit resolution of the HypTPC in E72 (JPARC 2025 Nov), compared with
 the E42 parameters used before. The E72 values are now in all 14 run-range
 TPCPRM files (`TPCParam_e72_run0<range>`, type-4 lines), so both the TPC
 tracking (hit weights, pull windows) and GenFit (hit errors) use them.
+
+The B = 1 figures and numbers below are the final measurement on 17 runs (2447-2468, 735 MeV/c, LH2), with the
+$r\phi$ residual taken as the **hit shift along the pad row**
+(see [Row residual](#row-residual-along-the-pad-row)). These values are the B = 1 type-4 lines in all 14 TPCPRM files.
+They replace the earlier values of runs 2451 2460 2462 2465 2466 with the old residual definition
+(inner 0.5392 / 8.3613 / 0.7049, outer 0.4319 / 7.1064 / 0.5911 / 0.1039).
 Runs used (all JPARC 2025 Nov):
 
 | measurement | B | runs | events |
 |---|---|---|---|
-| **B = 1 final (TPCPRM values)** | 1 T | I5 set B: **2451 2460 2462 2465 2466** (100 x 5000 events each) | 2.5M |
-| B = 1 dip-angle cuts, per drift bin | 1 T | same set B | 2.5M |
-| B = 1 self-consistency rerun | 1 T | same set B | 2.5M |
+| **B = 1 final** | 1 T | **2447 2449 2450 2451 2452 2453 2454 2456 2457 2458 2459 2460 2462 2463 2465 2466 2468** (all E72Physics runs of 2447-2468; 2448 is a KBeam run) | 8.03M |
+| B = 1 earlier values (in TPCPRM before the final values) | 1 T | 2451 2460 2462 2465 2466 (100 x 5000 events each), old row residual | 2.5M |
+| B = 1 dip-angle cuts, per drift bin (old row residual) | 1 T | 2451 2460 2462 2465 2466 | 2.5M |
+| B = 1 self-consistency rerun | 1 T | 2451 2460 2462 2465 2466 | 2.5M |
 | B = 1 first measurement (map `e72_0`) | 1 T | 2451 | 1M |
-| TPCPOS `e72_1` (study name `e72_p2a`; used for the B = 1 sample) | 1 T | iteration 1 on set A (2447 2449 2450 2452 2453 2454 2456 2457 2458 2459), iteration 2 on set B; validated on set A | 2.5M per set |
-| TPCPRM y offsets (used for the B = 1 sample) | 1 T | derived on set A, validated on set B | 2.5M |
+| TPCPOS `e72_1` (study name `e72_p2a`; used for the B = 1 sample) | 1 T | iteration 1 on 2447 2449 2450 2452 2453 2454 2456 2457 2458 2459, iteration 2 on 2451 2460 2462 2465 2466; validated on 2447 2449 2450 2452 2453 2454 2456 2457 2458 2459 | 2.5M per run set |
+| TPCPRM y offsets (used for the B = 1 sample) | 1 T | derived on 2447 2449 2450 2452 2453 2454 2456 2457 2458 2459, validated on 2451 2460 2462 2465 2466 | 2.5M |
 | **B = 0 final (TPCPRM values)** | 0 | FTOF **2581 2585 2587 2589 2590 2592** + HTOF calib **2594 2595 2596** | 4.35M |
 | B = 0 slope cuts, per drift bin | 0 | same 9 runs | 4.35M |
 | GenFit tests | 1 T | 2447 | 1.0M |
 
-- I5: 735 MeV/c, LH2. Set A and set B are disjoint. The B = 1 resolution is
-  measured on set B, which also entered the second iteration of the TPCPOS map
-  (the y offsets come from set A only).
+- All B = 1 runs: 735 MeV/c K-, LH2 target, one TPC initialization (runs 2447-2468).
+- The TPCPOS map and the y offsets were derived on runs of the final B = 1 sample, so the
+  sample is not independent of the position calibration.
 - B = 0: HS off; FTOF runs 1.88M events, HTOF calib 2.47M.
 - Position calibration: `tpc-pos/result/tpc-position-calibration.pdf` in the repository.
 
@@ -151,9 +158,9 @@ Binning:
 ### B = 1 (helix): DstTPCHelixCalibration
 
 - Conf `analyzer_e72_calib_2447_2468.conf` (TPCPOS `e72_1`, TPCPRM
-  with the y offsets), TPCHit v3.
-- I5 set B: runs 2451 2460 2462 2465 2466, 100 chunks x 5000 events per run =
-  2.5M events, 17.4M hits.
+  with the y offsets and the E72 resolution of runs 2451 2460 2462 2465 2466), TPCHit v3.
+- 17 runs (2447-2468, see the run table), 100 chunks x 5000 events per run (2463 and 2468 are shorter):
+  8.03M events, 51.3M hits.
 - Track cuts: `is_fitted_ex == 1` (exclusive fit done: >= 10 hits, fitted,
   calculated), `is_beam != 1`, `nhtrack >= 15`, `|mom0| >= 0.2 GeV/c`.
   No cut on `chisqr` or `is_accidental`.
@@ -161,17 +168,37 @@ Binning:
   (`tpc::GetTheta(layer, center_row)`) against the helix radius vector from
   $(c_x, c_y)$ to the hit, in the local frame $(-x,\ z - z_\mathrm{target})$. Same definition
   as `CalcResolution`. Signed.
-- Row residual: residual vector projected on $(\cos\theta, 0, -\sin\theta)$,
-  $\theta$ = hit angle.
-- The helix track finding and fit of this sample used the **E42 TPCPRM
-  resolution**:
-  - hit weights from the E42 resolution;
+- Row residual: see [Row residual](#row-residual-along-the-pad-row).
+- The helix track finding and fit of this sample used the **E72 TPCPRM (5 runs)
+  resolution** (the earlier B = 1 values, `residual_phi`):
+  - hit weights from that resolution;
   - pull window 6;
   - veto of hits with $\sqrt{\mathrm{pull}_t^2 + \mathrm{pull}_y^2} > 3$;
   - x-z residual windows 5 mm (under the target) and 10 mm.
 
-  A rerun with the E72 values in the tracking is described in
+  The tracking resolution changes the measured one (pull window); see
   [Self-consistency](#self-consistency-e72-values-in-the-tracking).
+
+#### Row residual along the pad row
+
+`DstTPCHelixCalibration` stores `residual_phi` = (hit - closest helix point) projected on the
+pad-row direction $(\cos\theta, 0, -\sin\theta)$, $\theta$ = hit angle. The vector to the closest
+point is perpendicular to the track, so for a hit shifted by $d_\mathrm{row}$ along the row
+
+```math
+d_\perp = d_\mathrm{row}\cos\alpha, \qquad \texttt{residual\_phi} = d_\perp \cos\alpha = d_\mathrm{row}\cos^2\alpha .
+```
+
+The resolution model describes the error of the hit position along the row, so the row residual
+used here is $d_\mathrm{row}$ = `residual_phi` $/\cos^2\alpha$ = `residual_phi` $\times (1 + \tan^2\alpha)$
+(`resolution-fill.cc` argument `ROW = 1`).
+
+- This was found with GenFit: the unbiased GenFit residual perpendicular to the track is
+  `residual_phi` / cos α for the same hits (ratio 1.00 / 1.14 / 1.52 at tan α = 0 / 0.55 / 1.15).
+- With `residual_phi` the angular term comes out too small: $p_5$ 10.2 / 8.3 (inner / outer)
+  instead of 3.3 / 3.7. $p_0$ and $p_6$ do not change (cos α ~ 1 at α ~ 0).
+- B = 0 (`resolution-fill-b0.cc`) uses the same projection; its numbers below are still with
+  `residual_phi`.
 - Cluster cuts (`UserParam_e72_tpctracking_0`): MinCDeTPC 50,
   MinClusterDeTPC 50, MinClusterSizeTPC 1, MaxYDifClusterTPC 10;
   cluster |y| <= 300 mm.
@@ -203,7 +230,10 @@ Binning:
 
 `B InOrOut ATY p0 p1 p2 p3 p4 p5 p6 p7 p8`
 
-    # E72, now in all 14 TPCPRM files
+    # E72 B = 1 final (17 runs, along-row hit shift, signed tan alpha fit); in all 14 TPCPRM files
+    1  0  4  0.5031 0  0.0000 100  9.0  3.2828  0.6729 0.0000 100
+    1  1  4  0.4233 0  0.0000 100 12.5  3.7283  0.5651 0.0975 100
+    # E72 B = 0 (in all 14 TPCPRM files) and earlier B = 1 (runs 2451 2460 2462 2465 2466, residual_phi; replaced)
     0  0  4  1.2550 0  0.4951 100  9.0  0.4900  1.0738 0.1696 100
     0  1  4  0.9507 0  0.4365 100 12.5  1.6911  0.9348 0.0000 100
     1  0  4  0.5392 0  0.0000 100  9.0  8.3613  0.7049 0.0000 100
@@ -214,17 +244,27 @@ Binning:
     1  0  4  0.7503 0  0.0953 100  9.0  1.6908  1.0 0  1
     1  1  4  0.3871 0  0.0953 100 12.5  3.6502  1.0 0  1
 
-- B = 1: I5 set B with TPCPOS `e72_1` + y offsets, $p_5$ from the |tan α| fit.
-  A fit on signed tan α gives $p_5$ = 8.57 / 7.44 (inner / outer); $p_0$, $p_6$, $p_7$
-  are the same.
+- B = 1 final: 17 runs (2447-2468), along-row hit shift, $p_5$ from the signed tan α fit in |tan α| < 1
+  (the |tan α| fit gives 3.25 / 3.78 (inner / outer); $p_0$, $p_6$, $p_7$ the same).
+- The tan α fit adds a 2 % relative error in quadrature to every point. With 51M hits the statistical
+  errors are far below the systematic structure, and without it the few bins next to α = 0 decide $p_5$
+  (4.8 instead of 3.7 for outer, with the curve well below the points at |tan α| > 0.5). 2 % and 5 % give the same $p_5$.
+- $\sigma^2$ is not linear in tan² α: the local slope gives $p_5$ inner 4.6 / 2.4 / 1.4 / 1.8 and outer
+  (α > 0) 5.3 / 3.5 / 2.1 / 1.7 in |tan α| 0-0.5 / 0.5-1 / 1-1.5 / 1.5-2. A fit in |tan α| < 2 gives 2.44 / 3.01.
+  The fit range is kept at |tan α| < 1, where most hits are; above it the model underestimates the error.
+- B = 1 earlier (in TPCPRM before the final values): runs 2451 2460 2462 2465 2466 with TPCPOS `e72_1` + y offsets, `residual_phi`, $p_5$ from the |tan α| fit.
 - B = 0: FTOF (6 runs) + HTOF calib 2594-2596.
 
 | | $p_0$ | $p_2$ | $p_5$ | $p_6$ | $p_7$ |
 |---|---|---|---|---|---|
 | E42 B = 0, inner / outer | 0.750 / 0.387 | 0.356 | 1.69 / 3.65 | 1 | 0 |
 | E42 B = 1, inner / outer | 0.750 / 0.387 | 0.095 | 1.69 / 3.65 | 1 | 0 |
-| **E72 B = 1 (I5 set B), inner** | **0.539** | ~0 | **8.36** | **0.705** | 0 |
-| **E72 B = 1 (I5 set B), outer** | **0.432** | ~0 | **7.11** | **0.591** | **0.104** |
+| **E72 B = 1 final (17 runs, along row), inner** | **0.503** | ~0 | **3.28** | **0.673** | 0 |
+| **E72 B = 1 final (17 runs, along row), outer** | **0.423** | ~0 | **3.73** | **0.565** | **0.098** |
+| E72 B = 1 17 runs, `residual_phi`, inner | 0.501 | ~0 | 10.17 | 0.673 | 0 |
+| E72 B = 1 17 runs, `residual_phi`, outer | 0.422 | ~0 | 8.28 | 0.565 | 0.098 |
+| E72 B = 1 (2451 2460 2462 2465 2466, earlier TPCPRM), inner | 0.539 | ~0 | 8.36 | 0.705 | 0 |
+| E72 B = 1 (2451 2460 2462 2465 2466, earlier TPCPRM), outer | 0.432 | ~0 | 7.11 | 0.591 | 0.104 |
 | E72 B = 1 (2451, e72_0, 1M ev), inner | 0.538 | ~0 | 16.3 | 0.693 | 0.025 |
 | E72 B = 1 (2451, e72_0, 1M ev), outer | 0.426 | ~0 | 8.62 | 0.593 | 0.108 |
 | E72 B = 0 FTOF, inner | 1.096 | 0.330 | 0.57 | 0.864 | 0 |
@@ -234,6 +274,10 @@ Binning:
 | **E72 B = 0 all, inner** | **1.255** | **0.495** | **0.49** | **1.074** | **0.170** |
 | **E72 B = 0 all, outer** | **0.951** | **0.437** | **1.69** | **0.935** | 0 |
 
+- 17 runs vs the 5 runs 2451 2460 2462 2465 2466 (same definition): $p_0$ 0.501 / 0.422 vs 0.539 / 0.432 and $p_6$ 0.673 / 0.565 vs
+  0.705 / 0.591. The 17-run sample was tracked with the E72 resolution of the 5 runs, the 5-run sample
+  with E42: the tighter pull window removes tail hits ([Self-consistency](#self-consistency-e72-values-in-the-tracking)
+  gives the same 0.499 / 0.422 on the 5 runs). Statistics are not the limit: 13 runs and 17 runs agree within 0.1 %.
 - The first B = 1 measurement (run 2451 only, position map `e72_0`, |tan α|) gave
   the same $p_0$ and $p_6$. Its inner $p_5$ (16.3) came from the |tan α| binning and one
   run; with 5 runs and signed bins it is 8.4.
@@ -247,84 +291,73 @@ B = 0 tan α fit range scan (all runs, $p_5$ inner / outer):
 |---|---|---|---|---|---|
 | $p_5$ | 0.41 / 1.50 | 0.48 / 1.69 | 0.49 / 1.69 | 0.51 / 1.66 | 0.56 / 1.58 |
 
-### B = 1 (I5 set B: runs 2451 2460 2462 2465 2466, helix)
+### B = 1 (17 runs 2447-2468, helix, along-row hit shift)
 
-Points in all figures:
+Figures (`tpc-calib/resolution/resolution-paper.cc`, drawn from the fit outputs):
 
-- blue: inclusive σ;
-- green: exclusive σ;
-- black: $\sqrt{\sigma_\mathrm{in}\,\sigma_\mathrm{ex}}$;
-- red line: E72 fit;
-- grey dashed line: E42.
+- points: resolution $\sigma = \sqrt{\sigma_\mathrm{in}\,\sigma_\mathrm{ex}}$ per bin; red circles inner layers (0-9),
+  blue squares outer layers (10-31);
+- lines: the fitted model, solid inside the fit range and dashed outside;
+- points with a relative error > 30% are not drawn.
 
 $r\phi$ vs angle is shown as $\sigma^2_{r\phi}$, against tan α and against
-sgn(α) tan² α (the model is a straight V in the second variable). Points with a
-relative error > 30% are not drawn.
+sgn(α) tan² α (the model is a straight V in the second variable), drawn in |tan α| < 1.5
+(fit in |tan α| < 1).
 
-| inner | outer |
+| | |
 |---|---|
-| ![](images/tpc-resolution/b1-inner-row-tan.png) | ![](images/tpc-resolution/b1-outer-row-tan.png) |
-| ![](images/tpc-resolution/b1-inner-row-t2.png) | ![](images/tpc-resolution/b1-outer-row-t2.png) |
-| ![](images/tpc-resolution/b1-inner-y-tan.png) | ![](images/tpc-resolution/b1-outer-y-tan.png) |
-| ![](images/tpc-resolution/b1-inner-row-drift.png) | ![](images/tpc-resolution/b1-outer-row-drift.png) |
-| ![](images/tpc-resolution/b1-inner-y-drift.png) | ![](images/tpc-resolution/b1-outer-y-drift.png) |
-| ![](images/tpc-resolution/b1-inner-row-size.png) | ![](images/tpc-resolution/b1-outer-row-size.png) |
-| ![](images/tpc-resolution/b1-inner-row-mom.png) | ![](images/tpc-resolution/b1-outer-row-mom.png) |
+| ![](images/tpc-resolution/b1-row-tan.png) | ![](images/tpc-resolution/b1-row-t2.png) |
+| ![](images/tpc-resolution/b1-row-drift.png) | ![](images/tpc-resolution/b1-y-drift.png) |
+| ![](images/tpc-resolution/b1-y-tan.png) | ![](images/tpc-resolution/b1-row-size.png) |
+| ![](images/tpc-resolution/b1-row-mom.png) | ![](images/tpc-resolution/b1-example-bin.png) |
 
-- **$r\phi$ resolution at α = 0** is 0.43 mm (outer) and 0.54 mm (inner).
-  E42: 0.387 / 0.750.
-- **Angle:** much weaker angular dependence than E42.
-  - Inner: symmetric in α and close to the straight V in sgn(α) tan² α.
-  - Outer: asymmetric. For α < 0, $\sigma^2_{r\phi}$ lies above the V and bends upward
-    (1.9 mm² at tan α = -1); for α > 0 it falls below the V above
-    tan² α ~ 0.5 (1.0 mm² at +1). $\sigma_y$ is also larger for α < 0
-    (0.95 mm at tan α = -1, 0.6 mm for α > 0).
-  - The model has no sign of α, so the asymmetry cannot go into TPCPRM. The
-    structure at large α is reproduced between the two independent run sets
-    (A and B; 0.1-0.2 mm², 5-8 times the statistical error), so it is
-    systematic (mixture of track populations, cluster-size transitions) and
-    more statistics will not remove it.
-- **Drift:** no diffusion trend ($p_2$ ~ 0). There is a wavy structure with a
-  minimum at 275-375 mm; the resolution degrades above 420 mm (y > +120 mm).
-  Outer $r\phi$: 0.55 mm at 75 mm, 0.40 mm at 300-500 mm.
-- **y resolution:** 0.6-0.7 mm at |tan α| < 0.1 (E42 1 mm); about 1 mm at
+- **$r\phi$ resolution at α = 0** is 0.42 mm (outer) and 0.50 mm (inner).
+- **Angle:** $p_5$ 3.28 (inner) / 3.73 (outer) in |tan α| < 1. Above |tan α| ~ 1 the
+  points rise above the fit.
+  - Inner: symmetric; $\sqrt{\sigma_\mathrm{in}\sigma_\mathrm{ex}}$ = 1.6 mm at |tan α| = 0.95 (0.53 mm at 0).
+  - Outer: asymmetric, 2.3 mm at tan α = -0.95 and 1.9 mm at +0.95. $\sigma_y$ is also larger
+    for α < 0 (0.77 mm at tan α = -0.95, 0.55 mm at +0.95).
+  - $\sigma^2_{r\phi}$ grows faster than linearly in tan² α above tan² α ~ 0.5: the fit
+    (|tan α| < 1) lies below the points there, most for the outer layers at α < 0.
+  - The model has no sign of α, so the asymmetry cannot go into TPCPRM. It was
+    reproduced between the independent run sets 2447-2459 (10 runs) and 2451 2460 2462 2465 2466 (old definition), so it is
+    systematic (mixture of track populations, cluster-size transitions).
+- **Drift:** no diffusion trend ($p_2$ ~ 0). Outer $r\phi$: 0.55 mm at 75-125 mm,
+  0.39 mm at 325-475 mm, 0.53 mm at 575 mm. Inner: 0.63 mm at 125-175 mm, 0.47 mm at 275-375 mm,
+  0.60 mm at 575 mm.
+- **y resolution:** 0.57-0.69 mm at |tan α| < 0.1; about 1 mm at
   drift < 100 mm.
 - **Cluster size:** size 2 is best ($r\phi$ ~0.3 mm), size 1 gives 0.65-0.7 mm,
   size 3 0.3 (outer) / 0.7 (inner) mm, size ≥ 4 1.5-3 mm.
 - **Momentum:** best resolution at |p| 0.4-0.5 GeV/c (0.35 mm outer).
 
-Example of the per-bin core Gaussian fits (inclusive blue with red fit,
-exclusive green with magenta dashed fit). All bins are in the PDF.
+The last figure is one bin (outer layers, 0 < tan α < 0.1, drift < 300 mm): inclusive and exclusive residuals with
+their core Gaussian fits (dashed). The per-bin fits of all bins are in the slice pages of the `resolution-fit.cc` PDF.
 
-![](images/tpc-resolution/b1-slices-example.png)
-
-### B = 1 dip-angle cut (I5 set B: runs 2451 2460 2462 2465 2466)
+### B = 1 dip-angle cut (runs 2451 2460 2462 2465 2466, `residual_phi`)
 
 Small dip angle $|\tan\lambda| = |p_y|/p_T$ (from `mom0`) gives a better $r\phi$
 resolution: with a large dip, the y error leaks into the $r\phi$ residual.
 
 | cut | inner $p_0$ | outer $p_0$ | inner $p_6$ | outer $p_6$ | inner / outer $p_5$ |
 |---|---|---|---|---|---|
-| none (TPCPRM) | 0.539 | 0.432 | 0.705 | 0.591 | 8.36 / 7.11 |
+| none (earlier TPCPRM) | 0.539 | 0.432 | 0.705 | 0.591 | 8.36 / 7.11 |
 | \|tan λ\| < 0.1 | 0.529 | 0.445 | 0.599 | 0.505 | 7.56 / 5.78 |
 | \|tan λ\| < 0.05 | 0.430 | 0.344 | 0.402 | 0.384 | 9.41 / 9.31 |
 
 With |tan λ| < 0.05 the outer $r\phi$ resolution (0.344 mm) is below E42 (0.387).
-The TPCPRM keeps the values without a cut, which describe the average hit.
+TPCPRM uses the values without a cut, which describe the average hit.
 
 ### B = 0 (FTOF runs 2581 2585 2587 2589 2590 2592 + HTOF calib runs 2594 2595 2596, straight lines)
 
-| inner | outer |
+| | |
 |---|---|
-| ![](images/tpc-resolution/b0-inner-row-tan.png) | ![](images/tpc-resolution/b0-outer-row-tan.png) |
-| ![](images/tpc-resolution/b0-inner-row-t2.png) | ![](images/tpc-resolution/b0-outer-row-t2.png) |
-| ![](images/tpc-resolution/b0-inner-y-tan.png) | ![](images/tpc-resolution/b0-outer-y-tan.png) |
-| ![](images/tpc-resolution/b0-inner-row-drift.png) | ![](images/tpc-resolution/b0-outer-row-drift.png) |
-| ![](images/tpc-resolution/b0-inner-y-drift.png) | ![](images/tpc-resolution/b0-outer-y-drift.png) |
-| ![](images/tpc-resolution/b0-inner-row-size.png) | ![](images/tpc-resolution/b0-outer-row-size.png) |
-| ![](images/tpc-resolution/b0-inner-y-dip.png) | ![](images/tpc-resolution/b0-outer-y-dip.png) |
+| ![](images/tpc-resolution/b0-row-tan.png) | ![](images/tpc-resolution/b0-row-t2.png) |
+| ![](images/tpc-resolution/b0-row-drift.png) | ![](images/tpc-resolution/b0-y-drift.png) |
+| ![](images/tpc-resolution/b0-y-tan.png) | ![](images/tpc-resolution/b0-row-size.png) |
+| ![](images/tpc-resolution/b0-row-dip.png) | |
 
-Same point and line convention as B = 1 (E42 B = 0 line in grey).
+Same convention as B = 1. The B = 0 numbers are still with `residual_phi` (not the along-row shift).
 
 | fit | inner | outer |
 |---|---|---|
@@ -351,11 +384,6 @@ Same point and line convention as B = 1 (E42 B = 0 line in grey).
 Tracks with small |v| run at the beam height (drift 200-400 mm), where the
 B = 0 $r\phi$ resolution is worst (inner $s_0$ 1.58-1.60 mm, see Drift
 dependence). $\sigma_y$ improves with small dip.
-
-Outer layers, residuals per bin at large α (|tan α| 0.8-1.7); the fit uses
-|tan α| < 1.
-
-![](images/tpc-resolution/b0-slices-outer-large-alpha.png)
 
 ## Drift dependence
 
@@ -384,7 +412,8 @@ in |tan α| < 1, with $h$ = pad length fixed.
 Macro: `tpc-calib/resolution/resolution-drift.cc`. Results:
 
 - `result/resolution-drift-b0-all.{pdf,root,txt}` (B = 0, 9 runs);
-- `result/iter-ab/resolution-drift-I5-p2ay1-B.{pdf,root,txt}` (B = 1, I5 set B: runs 2451 2460 2462 2465 2466);
+- `result/iter-ab/resolution-drift-I5-final17-row-sys2.{pdf,root,txt}` (B = 1, 17 runs 2447-2468, along-row hit shift, 2 % error floor);
+- `result/iter-ab/resolution-drift-I5-p2ay1-B.{pdf,root,txt}` (B = 1, runs 2451 2460 2462 2465 2466, `residual_phi`, earlier);
 - all slice fits in `-slices.pdf`.
 
 ### $s_0$ and $p_5$ per drift bin
@@ -395,10 +424,10 @@ Macro: `tpc-calib/resolution/resolution-drift.cc`. Results:
 | B = 0 outer $p_5$ | 1.55 | 2.09 | 1.98 | 2.31 | 2.25 | 2.18 |
 | B = 0 inner $s_0$ [mm] | 1.00 | 1.16 | 1.58 | 1.60 | 1.52 | 1.47 |
 | B = 0 inner $p_5$ | 0.60 | 0.80 | 0.51 | 0.55 | 0.67 | 0.65 |
-| B = 1 outer $s_0$ [mm] | 0.51 | 0.48 | 0.43 | 0.40 | 0.40 | 0.44 |
-| B = 1 outer $p_5$ | 6.3 | 8.0 | 7.9 | 8.4 | 7.7 | 6.2 |
-| B = 1 inner $s_0$ [mm] | 0.54 | 0.63 | 0.53 | 0.52 | 0.58 | 0.63 |
-| B = 1 inner $p_5$ | 9.3 | 7.8 | 9.7 | 10.5 | 8.3 | 9.6 |
+| B = 1 outer $s_0$ [mm] | 0.45 | 0.43 | 0.38 | 0.36 | 0.36 | 0.38 |
+| B = 1 outer $p_5$ | 2.96 | 3.55 | 3.89 | 4.35 | 3.99 | 3.22 |
+| B = 1 inner $s_0$ [mm] | 0.52 | 0.57 | 0.46 | 0.44 | 0.52 | 0.56 |
+| B = 1 inner $p_5$ | 4.02 | 2.53 | 3.42 | 3.69 | 2.78 | 2.85 |
 
 Model curve from the global fit, for comparison:
 
@@ -411,37 +440,30 @@ Model curve from the global fit, for comparison:
 
 | inner | outer |
 |---|---|
-| ![](images/tpc-resolution/b0-drift-inner-row-tan.png) | ![](images/tpc-resolution/b0-drift-outer-row-tan.png) |
-| ![](images/tpc-resolution/b0-drift-inner-y-tan.png) | ![](images/tpc-resolution/b0-drift-outer-y-tan.png) |
-
-| $s_0$ vs drift | $p_5$ vs drift |
-|---|---|
+| ![](images/tpc-resolution/b0-drift-row-tan-inner.png) | ![](images/tpc-resolution/b0-drift-row-tan-outer.png) |
 | ![](images/tpc-resolution/b0-drift-s0.png) | ![](images/tpc-resolution/b0-drift-p5.png) |
 
-### B = 1 (I5 set B: runs 2451 2460 2462 2465 2466, helix)
+Dashed: the global model $\sqrt{p_0^2 + p_2^2 L/100}$ ($s_0$) and the global $p_5$.
+
+### B = 1 (17 runs 2447-2468, helix, along-row hit shift)
 
 | inner | outer |
 |---|---|
-| ![](images/tpc-resolution/b1-drift-inner-row-tan.png) | ![](images/tpc-resolution/b1-drift-outer-row-tan.png) |
-| ![](images/tpc-resolution/b1-drift-inner-y-tan.png) | ![](images/tpc-resolution/b1-drift-outer-y-tan.png) |
-
-| $s_0$ vs drift | $p_5$ vs drift |
-|---|---|
+| ![](images/tpc-resolution/b1-drift-row-tan-inner.png) | ![](images/tpc-resolution/b1-drift-row-tan-outer.png) |
 | ![](images/tpc-resolution/b1-drift-s0.png) | ![](images/tpc-resolution/b1-drift-p5.png) |
 
-- **$s_0$:** the outer value improves with drift (0.51 -> 0.40 mm up to
+Dashed: the global $p_0$ and $p_5$. The per-bin fits use the same 2 % relative error floor as the global tan α fit.
+
+- **$s_0$:** the outer value improves with drift (0.45 -> 0.36 mm up to
   500 mm), the opposite of diffusion. A constant $p_0$ with $p_2 = 0$ is only an
   average.
-- **$p_5$** (|tan α| < 1) varies between 6.2 and 10.5 with drift; it is lowest
-  at both ends of the drift volume. The angular term is not drift-independent
-  at B = 1.
-- **$\sigma_y$ (outer):** largest at drift 0-100 mm and rising with α; best
-  (~0.6 mm) at drift 300-400 mm.
+- **$p_5$** (|tan α| < 1): outer 3.0-4.4, largest at 300-400 mm and smallest at both ends;
+  inner 2.5-4.0 without a trend. The global values (3.73 / 3.28) are within these ranges.
 
 ## Self-consistency: E72 values in the tracking
 
-The B = 1 sample above (I5 set B: runs 2451 2460 2462 2465 2466) was tracked with the E42 resolution (weights, pull
-window 6). The same set B was rerun with the E72 lines in TPCPRM
+The 5-run sample (2451 2460 2462 2465 2466, `residual_phi`; the earlier TPCPRM values) was tracked with the E42 resolution (weights, pull
+window 6). The same 5 runs were rerun with the E72 lines in TPCPRM
 (conf `analyzer_e72_calib_2447_2468_p2ares.conf`, 500 jobs) and refitted:
 
 | | E42 res. in tracking | E72 res. in tracking |
@@ -456,8 +478,8 @@ window 6). The same set B was rerun with the E72 lines in TPCPRM
 
 With smaller errors the 6σ pull window removes 6% of the hits (the tails),
 and the remaining hits give a smaller σ again. The measurement is pulled
-by the input, so iterating would keep shrinking it. The TPCPRM keeps the
-values measured with the E42 tracking (first column).
+by the input, so iterating would keep shrinking it. The earlier TPCPRM values were measured with the E42 tracking
+(first column); the final 17-run values with the E72 (5-run) tracking, i.e. the second column ($p_0$, $p_6$ the same).
 
 Figures: `tpc-calib/pad-offset/iter-xy/result/residual-compare-I5-B-res.pdf`,
 `tpc-calib/resolution/result/iter-ab/resolution-I5-p2ares-B.pdf`.
@@ -478,8 +500,6 @@ parameters (production-r0, TPCPOS `e72_0`, E42 TPCPRM). Hit errors:
 | Lambda mass, σ [MeV] | 1115.41, 5.42 | 1115.17, 5.52 | 1115.18, 5.46 |
 | Lambda pairs | 61976 | 58749 | 59480 |
 
-![](images/tpc-resolution/genfit-chi2ndf-2447.png)
-
 The smaller E72 B = 1 errors make χ²/ndf worse (peak ~1.8, long tail), and
 the Lambda mass resolution does not improve. Possible reasons:
 
@@ -490,18 +510,32 @@ the Lambda mass resolution does not improve. Possible reasons:
 2. The core ±2 σ Gaussian width ignores the tails.
 3. The B = 1 values are pulled by the track finding (see Self-consistency).
 
-**Rerun with the new parameters (running).** Run 2447 helix DST remade with
+**Rerun with the new parameters.** Run 2447 helix DST remade with
 `analyzer_e72_calib_2447_2468.conf` (TPCPOS `e72_1`, TPCPRM y offsets
-and E72 resolution lines), then GenFit with the hit errors from that TPCPRM.
-Script `tpc-calib/genfit/newpar-2447.sh`, result `genfit/result/newpar-2447`.
+and E72 resolution lines), then GenFit with the hit errors from that TPCPRM (5 runs, 0.539 / 0.432)
+and with the 17-run `residual_phi` values (0.502 / 0.422):
+
+| | old par, E42 | new par, TPCPRM (5 runs) | new par, 17 runs |
+|---|---|---|---|
+| fit ok | 0.834 | 0.858 | 0.858 |
+| χ²/ndf mean | 2.17 | 3.04 | 3.26 |
+| Lambda mass, σ [MeV] | 1115.17, 5.52 | 1115.21, 5.28 | 1115.24, 5.23 |
+| Lambda pairs | 58749 | 70743 | 70863 |
+
+**GenFit pulls.** Per-hit unbiased residuals and pulls (`GENFIT_PULL = 1`) on run 2447: the pull width is
+1.3-1.5 at α ~ 0 and grows with |tan α| (outer 1.4 -> 2.7 at tan α = 1.15), flat in drift, |p|, charge and
+position along the track. For the same hits the GenFit residual is `residual_phi` / cos α
+(see [Row residual](#row-residual-along-the-pad-row)): the angular term of the `residual_phi` fit is too small
+for GenFit. A rotated hit covariance alone (pad-row frame, `GENFIT_HITCOV = 1`) does not help.
+The along-row parameters in GenFit are the next test.
+Scripts `tpc-calib/genfit/{newpar,newres,pull}-2447.sh`, macros `gf-pull.cc`, `hit-compare.cc`, `hit-compare-split.cc`;
+results `genfit/result/{newres-2447,gf-pull-2447-*,hit-compare-2447-tprm,hit-compare-split-2447-tprm}.pdf`.
 
 ## Open issues
 
-- **B = 1 vs B = 0 angular term:** $p_5$ = 7-8 at B = 1 means 4-17 times more
-  effective clusters than at B = 0, although the pad length and the ionization
-  statistics do not depend on the field. Part of it is the track finding
-  (pull windows, see Self-consistency); the drift dependence of $p_5$ points
-  also to the cluster width.
+- **B = 1 vs B = 0 angular term:** most of the large B = 1 $p_5$ (7-10) was the row-residual definition;
+  along the row it is 3.3 / 3.7. B = 0 still uses `residual_phi` and has to be refilled with the
+  along-row shift before the two can be compared.
 - **α sign:** the outer B = 1 resolution depends on the sign of α; the model
   cannot describe it.
 - **Large α:** both B = 0 and B = 1 outer rise faster than tan² α above
@@ -510,8 +544,7 @@ Script `tpc-calib/genfit/newpar-2447.sh`, result `genfit/result/newpar-2447`.
   analyzer calibration histograms.
 - **B = 1 α range:** the $\sigma_{r\phi}$ vs α figures use only drift < 300 mm
   (y < 0).
-- **GenFit hit covariance:** use the rotated 2×2 form ($\sigma_{r\phi}$ along the
-  row, pad length$/\sqrt{12}$ radially).
+- **GenFit hit covariance:** the rotated form alone (tested on 2447) does not remove the α dependence of the pulls.
 
 ## Files
 
@@ -519,8 +552,11 @@ Macros (tpc-calib, not in this repository):
 
 - `tpc-calib/resolution/run-calib.sh`: B = 1, DstTPCHelixCalibration chunks
   (first measurement, run 2451).
-- `tpc-calib/pad-offset/iter-ab.sh`, `iter-loop.sh`, `y-iter.sh`: I5 set A/B
-  DSTs with the position maps (B = 1 sample).
+- `tpc-calib/pad-offset/iter-ab.sh`, `iter-loop.sh`, `y-iter.sh`: DSTs of 2447-2459 (10 runs) and
+  2451 2460 2462 2465 2466 with the position maps.
+- `tpc-calib/resolution/res-b1-more.sh`: the 17-run B = 1 DSTs (final conf, `resolution-final`) and fits;
+  `res-b1-row.sh`: the along-row refill (`resolution-fill.cc` `ROW = 1`) and fits ->
+  `result/iter-ab/resolution-I5-final17-row-{e42,signed-e42}`, `resolution-drift-I5-final17-row`.
 - `tpc-calib/resolution/run-calib-b0.sh`: B = 0, DstTPCTracking, conf with
   `HSFLDHALL 0`.
 - `tpc-calib/resolution/resolution-fill.cc`
@@ -533,17 +569,20 @@ Macros (tpc-calib, not in this repository):
   - REF0: E42 line at B = 0; XR: tan α range drawn; T2: sgn(α) tan² α page;
   - summary pages plus all slice fits;
   - TPCPRM lines in `.txt`.
-- `tpc-calib/resolution/resolution-drift.cc`: fits per drift bin.
+- `tpc-calib/resolution/resolution-drift.cc`: fits per drift bin (argument SYS: relative error floor).
+- `tpc-calib/resolution/resolution-paper.cc`: the figures of this page, drawn from the fit and drift outputs
+  (no refit) -> `result/paper/resolution-b{1,0}.pdf` (all figures) and `resolution-b{1,0}-<name>.pdf` (one per figure).
 
 Results (`tpc-calib/resolution/result/`, each `.pdf`, `.root`, `.txt`):
 
-- `iter-ab/resolution-I5-p2ay1-B-signed-e42`: B = 1, final
-  (= `tpc-res/result/tpc-resolution-b1.pdf` in the repository);
-- `iter-ab/resolution-I5-p2ay1-B-all-e42`: B = 1, |tan α| fit (TPCPRM values);
+- `iter-ab/resolution-I5-final17-row-signed-e42`: B = 1, final (17 runs, along-row), with all slice fits;
+- `paper/resolution-b1`: B = 1 figures (= `tpc-res/result/tpc-resolution-b1.pdf` in the repository);
+- `paper/resolution-b0`: B = 0 figures (= `tpc-res/result/tpc-resolution-b0.pdf`);
+- `iter-ab/resolution-I5-p2ay1-B-signed-e42`: B = 1, 5 runs, `residual_phi`;
+- `iter-ab/resolution-I5-p2ay1-B-all-e42`: B = 1, 5 runs, |tan α| fit (earlier TPCPRM values);
 - `iter-ab/resolution-I5-p2ay1-B-dip{10,05}-e42`: B = 1 dip cuts;
 - `iter-ab/resolution-drift-I5-p2ay1-B`: B = 1 per drift bin;
-- `resolution-b0-all-signed-e42`: B = 0, final
-  (= `tpc-res/result/tpc-resolution-b0.pdf`);
+- `resolution-b0-all-signed-e42`: B = 0, final fit;
 - `resolution-b0-all-{v05,uv,nb}-signed-e42`: B = 0 slope cuts;
 - `resolution-2451`: first B = 1 measurement (run 2451, `e72_0`);
 - `resolution-b0-{ftof,htof,all}-signed`: B = 0 per sample.
