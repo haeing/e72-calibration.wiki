@@ -245,6 +245,48 @@ Columns: `Seg  MeVPerMIP  Err  NProton  Flag` (34 rows). The analyzer does not r
   (below 1 MIP) is converted with the tag average.
 - **Not included:** the uncertainty of the TPC momentum scale. A 1 % change of p changes the values by 1.5–2 %.
 
+## Use in the simulation (hyptpc)
+
+The HTOF trigger of the simulation (`g4-hyptpc`, branch `e72`; not committed yet) now follows the data.
+
+**Before**
+- Each HTOF hit kept only the energy deposit of its **first Geant4 step**. Slow protons got 15–60 % of their deposit.
+- Fixed thresholds for all segments: Fwd (TRIG-B) 3 MeV, Mp (TRIG-A) 0.2 MeV.
+
+**Now**
+1. **Deposit summed** over all steps of a particle (and its secondaries) in the segment.
+2. **Birks light** per segment, same kB as above (0.17 mm/MeV), in pion-equivalent MeV.
+3. **Measured turn-on per segment**: trigger probability = plateau · (1 + erf((L − x₀) / (√2 w))) / 2, with x₀, w,
+   plateau of TRIG-B (Fwd) and TRIG-A (Mp) per segment and period from the data. Segments that are not in Mp in
+   the data (segment 5; segment 0 from run 2349) are off.
+
+Table: `param/HTOFTRIG/HtofTrig_<period>` (from `tpc-calib/htof-trigb/make-sim-trig.py`), set in the conf with
+`TrigHtofParam: param/HTOFTRIG/HtofTrig_<period>`. Without this key the simulation uses the summed deposit with
+the fixed thresholds.
+
+| TRIG-B: data and simulation, two segments | thresholds per segment (TRIG-B) |
+|---|---|
+| ![](images/htof-mip-mev/sim-trigb-curve.png) | ![](images/htof-mip-mev/sim-thr-trigb.png) |
+
+The TRIG-B threshold is 2–4.7 MeV depending on the segment, not 3 MeV everywhere. The TRIG-A threshold is
+0.2–1.0 MeV.
+
+**Effect on the acceptance** (Nov 2026, runs 4292–4540 thresholds):
+
+| | TRIG-A | TRIG-B | TRIG-A or B |
+|---|---|---|---|
+| Λη, before | 0.448 | 0.597 | 0.627 |
+| Λη, now | 0.467 | 0.624 | 0.642 |
+| Λπ⁺π⁻, before | 0.702 | 0.563 | 0.741 |
+| Λπ⁺π⁻, now | 0.718 | 0.637 | 0.768 |
+
+| Λπ⁺π⁻, TRIG-B | Λη, TRIG-A or B |
+|---|---|
+| ![](images/htof-mip-mev/sim-acc-lpipi-b.png) | ![](images/htof-mip-mev/sim-acc-leta-aorb.png) |
+
+The largest change is TRIG-B for backward Λ in Λπ⁺π⁻ (slow protons, whose deposit was cut most by the first-step
+edep).
+
 ## Cross-check that did not work
 
 The proton momentum was also checked with the time of flight vertex → HTOF (`tof-mom.py`):
