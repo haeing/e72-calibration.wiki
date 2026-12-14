@@ -186,40 +186,8 @@ Protons that stop in the slab (p < 0.3 GeV/c) are **not used**:
 
 ### 2d. Per segment
 
-The MeV per MIP differs between segments, from 1.3 to 2.1:
-
-| segments | MeV per MIP |
-|---|---|
-| 10–15 | 1.30–1.52 |
-| 16, 17 | 1.53, 1.68 |
-| 18–21 | 1.74–2.02 |
-| 22–24 | 1.6–1.9 |
-| 25 | 2.01–2.09 |
-
-The difference is a property of the segment, not of the method:
-- **Same pattern in all four tags.**
-- **Flat in p within a segment** (2–5 % over 0.3–0.7 GeV/c). A momentum or material error would change strongly
-  with p:
-
-  | segment | 0.3–0.4 | 0.4–0.5 | 0.5–0.6 | 0.6–0.7 GeV/c |
-  |---|---|---|---|---|
-  | 14 | 1.31 | 1.33 | 1.30 | 1.26 |
-  | 19 | 1.84 | 1.82 | 1.79 | 1.78 |
-  | 25 | 2.10 | 2.08 | 2.09 | 2.02 |
-
-  (Nov 2025)
-- **The pion peak is 1.0 MIP in every segment** (π⁺ and π⁻, 0.3–0.8 GeV/c), so Step 1 is right at 1 MIP.
-- **No pile-up effect:** tracks with no other track in the same segment give the same values.
-
-So the segments differ in their response between 1 MIP (pions) and 2.5–6 MIP (protons).
-
-**Value per segment** = predicted light / peak of x, from the protons of that segment with 0.3 < p < 0.8 GeV/c.
-It is used (flag 0) when:
-- there are at least 2000 protons;
-- the error is below 2 %;
-- the pion peak is 1 ± 0.1 MIP.
-
-Other segments (mostly 0–9 and 26–33, few protons) take the tag average (flag 1).
+MeV per MIP of each segment, from its protons with 0.3 < p < 0.8 GeV/c. Black: measured (flag 0: at least 2000
+protons, error below 2 %, pion peak 1 ± 0.1 MIP). Grey: tag average (flag 1).
 
 | Nov 2025 | Apr 2026 |
 |---|---|
