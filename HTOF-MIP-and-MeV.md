@@ -138,7 +138,7 @@ prediction).
 2. **Deposit in the slab:** polystyrene, 1 cm / |cos|.
    - Bethe-Bloch (PDG; I = 68.7 eV, with the density effect), stepped through the slab.
    - A proton that stops in the slab deposits its kinetic energy.
-3. **Light (Birks' law):** L = Σ dE / (1 + kB dE/dx), kB = 0.126 mm/MeV.
+3. **Light (Birks' law):** L = Σ dE / (1 + kB dE/dx), kB = 0.17 mm/MeV (determined from the data, see 2d).
    - L is given in **pion-equivalent MeV**: the light divided by the light per MeV of a minimum-ionizing pion.
    - Reference pion: p = 0.5 GeV/c, most probable deposit 1.70 MeV in 1 cm.
 
@@ -157,20 +157,20 @@ prediction).
 
 | p [GeV/c] | Nov 2025, no Birks | Nov 2025, Birks | Nov 2026 4292–4540, no Birks | Nov 2026 4292–4540, Birks |
 |---|---|---|---|---|
-| 0.30–0.45 | 2.00 | 1.80 | 1.99 | 1.80 |
-| 0.45–0.60 | 1.87 | 1.78 | 1.89 | 1.79 |
-| 0.60–0.80 | 1.81 | 1.76 | 1.85 | 1.79 |
+| 0.30–0.45 | 2.00 | 1.74 | 1.99 | 1.74 |
+| 0.45–0.60 | 1.87 | 1.75 | 1.89 | 1.76 |
+| 0.60–0.80 | 1.81 | 1.74 | 1.85 | 1.77 |
 
 **Average over all segments, per tag** (protons 0.3 < p < 0.8 GeV/c, Birks):
 
 | tag | MeV per MIP |
 |---|---|
-| `nov2025` | 1.781 |
-| `apr2026` | 1.732 |
-| `nov2026-04292_04540` | 1.792 |
-| `nov2026-04541_05000` | 1.854 |
+| `nov2025` | 1.745 |
+| `apr2026` | 1.698 |
+| `nov2026-04292_04540` | 1.754 |
+| `nov2026-04541_05000` | 1.813 |
 
-These are 2–9 % above the 1.70 MeV of the reference pion.
+These are 0–7 % above the 1.70 MeV of the reference pion.
 
 Peak of the HTOF signal vs TPC momentum, protons (red) and pions (blue). Curves on the right: proton deposit /
 1.70 MeV (no Birks), and proton light / pion light (Birks).
@@ -184,10 +184,46 @@ Protons that stop in the slab (p < 0.3 GeV/c) are **not used**:
 - The maximum signal is below the prediction (stronger quenching at the stopping point, or non-linearity of
   PMT / ADC at large signals).
 
-### 2d. Per segment
+### 2d. Birks constant kB from the data
 
-MeV per MIP of each segment, from its protons with 0.3 < p < 0.8 GeV/c. Black: measured (flag 0: at least 2000
-protons, error below 2 %, pion peak 1 ± 0.1 MIP). Grey: tag average (flag 1).
+kB is not taken from the literature (0.126 mm/MeV for polystyrene) but fixed with the same protons (`kb-fit.py`):
+
+1. For a trial kB, compute MeV per MIP of each segment in p slices of 0.05 GeV/c (0.30–0.80 GeV/c).
+2. Divide by the segment mean and fit a straight line in p: the slope.
+3. Median of the slopes over the segments (error from the MAD). With the right kB the value is flat in p, so
+   the median slope is zero.
+
+| slope vs kB (Nov 2025) | kB per segment, all tags |
+|---|---|
+| ![](images/htof-mip-mev/kb-slope-nov2025.png) | ![](images/htof-mip-mev/kb-per-seg.png) |
+
+| tag | kB [mm/MeV] | segments |
+|---|---|---|
+| `nov2025` | 0.20 ± 0.03 | 18 |
+| `apr2026` | 0.18 ± 0.01 | 11 |
+| `nov2026-04292_04540` | 0.16 ± 0.01 | 17 |
+| `nov2026-04541_05000` | 0.13 ± 0.03 | 13 |
+
+**Used: kB = 0.17 mm/MeV** for all tags.
+- This is an effective value: it also takes the non-linearity of PMT and ADC between 1 and 6 MIP.
+- Segments 22 and 23 give kB ≈ 0 in all tags.
+- A 1 % error of the TPC momentum scale moves kB by about 0.007 mm/MeV.
+
+### 2e. Per segment
+
+MeV per MIP of each segment, from its protons with 0.3 < p < 0.8 GeV/c. One value per segment and tag (not per
+run).
+
+| Flag | when | value |
+|---|---|---|
+| 0 (black) | ≥ 2000 protons, fit error < 5 %, pion peak 1 ± 0.1 MIP, at least half of the 0.1 GeV/c p slices within 10 % | measured in this tag |
+| 2 (blue) | no flag 0 here, but flag 0 in another tag | value of the nearest tag with flag 0 × (tag average here / there), error 4 % |
+| 1 (grey) | flag 0 in no tag | tag average |
+
+- The pattern over the segments is the same in all tags. Segments measured in two tags: the transferred value
+  agrees with the measured one within 3–5 % rms; the tag average would be off by 13–15 % rms.
+- Flag 1 is left for segments 0–9, 26, 28–33. Segment 26 has its pion peak at 1.2 MIP; segments 28 and 29 have
+  enough protons, but the p slices do not agree (no clean proton peak).
 
 | Nov 2025 | Apr 2026 |
 |---|---|
@@ -197,14 +233,14 @@ protons, error below 2 %, pion peak 1 ± 0.1 MIP). Grey: tag average (flag 1).
 |---|---|
 | ![](images/htof-mip-mev/mev-seg-nov2026-04292_04540.png) | ![](images/htof-mip-mev/mev-seg-nov2026-04541_05000.png) |
 
-### 2e. Parameter file and how to use it
+### 2f. Parameter file and how to use it
 
 `param-e72/files/HTOFMEV/HtofMeV_e72_run<first>_<last>`, one file per tag, with the run ranges above.
 Columns: `Seg  MeVPerMIP  Err  NProton  Flag` (34 rows). The analyzer does not read it.
 
 - **Unit:** pion-equivalent MeV, i.e. light. Valid for signals of 2.5–6 MIP.
 - **Proton deposit without quenching** (for a simulation without Birks):
-  E_p = E · (1 + kB dE_p/dx) / (1 + kB · 2.05 MeV/cm). This is about 2 % above E at 3–4 MeV.
+  E_p = E · (1 + kB dE_p/dx) / (1 + kB · 2.05 MeV/cm). This is 2–3 % above E at 3–4 MeV.
 - **Below 1 MIP**, use the tag average. The per-segment values describe large signals. The TRIG-A threshold
   (below 1 MIP) is converted with the tag average.
 - **Not included:** the uncertainty of the TPC momentum scale. A 1 % change of p changes the values by 1.5–2 %.
