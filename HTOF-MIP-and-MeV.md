@@ -7,25 +7,23 @@ Physics runs of the three beam times (Nov 2025, Apr 2026, Nov 2026). The analyze
 
 One parameter set is made for each **tag**. A tag covers a run range of the parameter table (param-e72).
 
-| tag | parameter run range | runs used | beam [MeV/c], target, run list |
+| tag | parameter run range | runs used | beam [MeV/c], target |
 |---|---|---|---|
-| `nov2025` | 1916–3044 | 58 | |
-| | | 2284, 2290, 2382, 2383, 2408, 2421, 2432 | 735, LH2 |
+| `nov2025` | 1916–3044 | 2284 2290 2382 2383 2408 2421 2432 | 735, LH2 |
 | | | 2447 2449 2450 2451 2452 2453 2454 2456 2458 2459 2460 2462 2463 2465 2468 | 735, LH2 |
 | | | 2485 2486 2487 | 735, LH2 |
 | | | 2611 2612 2615 2616 2618 2619 2622 2623 2626 2629 2632 | 715, LH2 |
 | | | 2648 2650 2651 2652 2655 | 715, LH2 |
-| | | 2682 2683 2684 2686 2687 2689 2690 2691 2692 2693, 2697 2700 | 715, LH2 |
-| | | 2708 2709 2710 2711 2713 | 755, LH2|
-| `apr2026` | 3642–4112 | 4 | 3772 3775 3776 3777: 735, LH2 |
-| `nov2026-04292_04540` | 4292–4540 | 32 | |
-| | | 4328, 4360 4361 4362 | 735, empty target|
+| | | 2682 2683 2684 2686 2687 2689 2690 2691 2692 2693 2697 2700 | 715, LH2 |
+| | | 2708 2709 2710 2711 2713 | 755, LH2 |
+| `apr2026` | 3642–4112 | 3772 3775 3776 3777 | 735, LH2 |
+| `nov2026-04292_04540` | 4292–4540 | 4328 4360 4361 4362 | 735, empty target |
 | | | 4336 4338 4342 4349 4351 | taken between E72 runs, not in the E72 run table; used in Step 1, excluded from Step 2 |
 | | | 4393 4399 4400 | 715, empty target |
 | | | 4408 4409 4410 | 755, empty target |
 | | | 4413 4414 4415 4417 4419 4420 4421 4422 4424 4426 4427 4428 4429 | 735, empty target |
-| | | 4458 4460 4461 4462 | 735, LH2 (N26_735_4) |
-| `nov2026-04541_05000` | 4541–5000 | 6 | 4579 4580 4581 4584 4586 4587: 735, LH2|
+| | | 4458 4460 4461 4462 | 735, LH2 |
+| `nov2026-04541_05000` | 4541–5000 | 4579 4580 4581 4584 4586 4587 | 735, LH2 |
 
 The run list is `hodo-htof/htof-runlist.txt`.
 
@@ -37,6 +35,27 @@ The figure shows the HTOF hit peak of each run divided by the median of the segm
 Vertical lines are the boundaries of the tags; the step at 4541 is clear.
 
 ![](images/htof-mip-mev/hit-peak-per-run.png)
+
+### Parameter files
+
+Input (reference, failed fits and TDC convention): `/gpfs/group/had/sks/Users/haein/work/e72/ana/e72/submodule/param/HDPRM/HodoParam_0`
+
+Output per tag:
+- HDPRM (pedestal, MIP, TDC offset): `/gpfs/group/had/sks/Users/haein/work/git/e72-calibration/hodo-htof/result/param/HodoParam_htof_<tag>`
+- HDPHC (time walk): `/gpfs/group/had/sks/Users/haein/work/git/e72-calibration/hodo-htof/result/param/HodoPHCParam_htof_<tag>`
+- MeV per MIP (Step 2; not read by the analyzer): `/gpfs/group/had/sks/Users/haein/data/JPARC2025Nov_root/param-e72/files/HTOFMEV/HtofMeV_e72_run<first>_<last>`
+
+| tag | HDPRM | HDPHC | MeV per MIP |
+|---|---|---|---|
+| `nov2025` | `/gpfs/group/had/sks/Users/haein/work/git/e72-calibration/hodo-htof/result/param/HodoParam_htof_nov2025` | `/gpfs/group/had/sks/Users/haein/work/git/e72-calibration/hodo-htof/result/param/HodoPHCParam_htof_nov2025` | `/gpfs/group/had/sks/Users/haein/data/JPARC2025Nov_root/param-e72/files/HTOFMEV/HtofMeV_e72_run01916_03044` |
+| `apr2026` | `/gpfs/group/had/sks/Users/haein/work/git/e72-calibration/hodo-htof/result/param/HodoParam_htof_apr2026` | `/gpfs/group/had/sks/Users/haein/work/git/e72-calibration/hodo-htof/result/param/HodoPHCParam_htof_apr2026` | `/gpfs/group/had/sks/Users/haein/data/JPARC2025Nov_root/param-e72/files/HTOFMEV/HtofMeV_e72_run03642_04112` |
+| `nov2026-04292_04540` | `/gpfs/group/had/sks/Users/haein/work/git/e72-calibration/hodo-htof/result/param/HodoParam_htof_nov2026-04292_04540` | `/gpfs/group/had/sks/Users/haein/work/git/e72-calibration/hodo-htof/result/param/HodoPHCParam_htof_nov2026-04292_04540` | `/gpfs/group/had/sks/Users/haein/data/JPARC2025Nov_root/param-e72/files/HTOFMEV/HtofMeV_e72_run04292_04540` |
+| `nov2026-04541_05000` | `/gpfs/group/had/sks/Users/haein/work/git/e72-calibration/hodo-htof/result/param/HodoParam_htof_nov2026-04541_05000` | `/gpfs/group/had/sks/Users/haein/work/git/e72-calibration/hodo-htof/result/param/HodoPHCParam_htof_nov2026-04541_05000` | `/gpfs/group/had/sks/Users/haein/data/JPARC2025Nov_root/param-e72/files/HTOFMEV/HtofMeV_e72_run04541_05000` |
+
+For the analysis, the HTOF rows are merged into the per-run HDPRM and HDPHC of param-e72
+(`hodo-param/make-hodo-run-params.py`):
+- `/gpfs/group/had/sks/Users/haein/data/JPARC2025Nov_root/param-e72/files/HDPRM/HodoParam_e72_run0NNNN` (one per run)
+- `/gpfs/group/had/sks/Users/haein/data/JPARC2025Nov_root/param-e72/files/HDPHC/HodoPHCParam_e72_run<first>_<last>` (one per run range)
 
 ## Step 1: MIP from TPC pions
 
