@@ -182,7 +182,7 @@ Peak of the HTOF signal vs TPC momentum, protons (red) and pions (blue). Curves 
 Protons that stop in the slab (p < 0.3 GeV/c) are **not used**:
 - The maximum signal of the data is at p ≈ 0.27–0.28 GeV/c; the prediction gives 0.264.
 - The maximum signal is below the prediction (stronger quenching at the stopping point, or non-linearity of
-  PMT / ADC at large signals).
+  MPPC (finite number of pixels) / ADC at large signals).
 
 ### 2d. Birks constant kB from the data
 
@@ -205,7 +205,7 @@ kB is not taken from the literature (0.126 mm/MeV for polystyrene) but fixed wit
 | `nov2026-04541_05000` | 0.13 ± 0.03 | 13 |
 
 **Used: kB = 0.17 mm/MeV** for all tags.
-- This is an effective value: it also takes the non-linearity of PMT and ADC between 1 and 6 MIP.
+- This is an effective value: it also takes the non-linearity of the MPPC (pixel saturation) and the ADC between 1 and 6 MIP.
 - Segments 22 and 23 give kB ≈ 0 in all tags.
 - A 1 % error of the TPC momentum scale moves kB by about 0.007 mm/MeV.
 
