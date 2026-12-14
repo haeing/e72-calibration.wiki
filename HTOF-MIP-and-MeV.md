@@ -4,11 +4,6 @@
 
 Physics runs of the three beam times (Nov 2025, Apr 2026, Nov 2026). The analyzer outputs
 `bin/Hodoscope` and `bin/DstTPCHelixHTOF` of each run are in `JPARC2025Nov_root/htof-calib/`.
-DstTPCHelixHTOF stores the TPC helix tracks extrapolated to HTOF:
-- momentum `mom0` and charge;
-- TPC dE/dx;
-- HTOF segment hit by the track, and the HTOF ADC U/D of that segment;
-- incidence angle on the slab, `extrap_cos_incidence`.
 
 One parameter set is made for each **tag**. A tag covers a run range of the parameter table (param-e72).
 
