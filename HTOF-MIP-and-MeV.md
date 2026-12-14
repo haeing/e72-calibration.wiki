@@ -1,21 +1,5 @@
 # HTOF energy scale: MIP and MeV
 
-## Summary
-
-| step | what is fixed | particles used | result |
-|---|---|---|---|
-| 1. MIP | pedestal and MIP of each HTOF channel (U, D, S of 34 segments) | TPC-identified **pions**, 0.3–0.8 GeV/c | HTOF dE in units of MIP (analyzer, HDPRM) |
-| 2. MeV | MeV per MIP, per segment | TPC-identified **protons**, 0.3–0.8 GeV/c | 1.3–2.1 MeV/MIP depending on segment; 1.73–1.85 averaged over a beam time |
-
-- **Step 1** is the calibration that the analyzer uses. dE = (ADC − pedestal) / (MIP − pedestal), with pedestal and
-  MIP from HDPRM (CId 5).
-- **Step 2** is not used by the analyzer. It converts HTOF signals to MeV, to compare the HTOF trigger thresholds
-  with the simulation.
-- Both steps use the same idea: the TPC identifies the particle and gives its momentum, so the energy deposit
-  in HTOF is known.
-  - Pions of 0.3–0.8 GeV/c are minimum ionizing; they define 1 MIP.
-  - Protons of the same momenta deposit 2.5–6 times more; they give the MeV scale.
-
 ## Runs
 
 Physics runs of the three beam times (Nov 2025, Apr 2026, Nov 2026). The analyzer outputs
