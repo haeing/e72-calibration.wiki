@@ -1,8 +1,7 @@
 # TPC dE/dx: restricted Bethe-Bloch
 
 The track dE/dx of the HypTPC is an 80 % truncated mean of the cluster dE/dx. With the full (mean) Bethe-Bloch times one
-conversion factor, the pion and proton bands cannot be described together: with the analyzer factor 7388.11 the pion band is at
-1.13 × BB and the proton band at 1.36-1.40 × BB (JPARC 2025 Nov, runs 2451-2454). The restricted Bethe-Bloch, which counts only
+conversion factor, the pion and proton bands cannot be described together. The restricted Bethe-Bloch, which counts only
 the collisions with an energy transfer below $T_\mathrm{cut}$, describes both bands with one factor much better.
 
 ## Restricted Bethe-Bloch
