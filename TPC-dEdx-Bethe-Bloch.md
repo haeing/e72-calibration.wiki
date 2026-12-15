@@ -6,7 +6,7 @@ the collisions with an energy transfer below $T_\mathrm{cut}$, describes both ba
 
 ## Restricted Bethe-Bloch
 
-The mean energy loss (PDG, *Passage of particles through matter*) includes all collisions up to the maximum energy transfer
+The mean energy loss includes all collisions up to the maximum energy transfer
 $T_\mathrm{max}$ to one electron:
 
 ```math
